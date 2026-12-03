@@ -325,18 +325,20 @@ export const Navbar: React.FC<NavbarProps> = ({
                     Register for upcoming webinars
                   </div>
                 </button>
-                {isAdmin && (
-                  <button
-                    type="button"
-                    onClick={() => navigateAndClose('admin-blogs')}
-                    className="w-full text-left px-3.5 py-2.5 rounded-lg hover:bg-slate-50 transition-colors border-t border-slate-100 mt-1 pt-2.5"
-                  >
-                    <div className="text-sm font-semibold text-teal-800">Blog CMS Admin</div>
-                    <div className="text-xs text-slate-500 mt-0.5">
-                      Manage drafts, schedule &amp; analytics
-                    </div>
-                  </button>
-                )}
+                <button
+                  type="button"
+                  onClick={() => navigateAndClose('admin-blogs')}
+                  className="w-full text-left px-3.5 py-2.5 rounded-lg hover:bg-slate-50 transition-colors border-t border-slate-100 mt-1 pt-2.5"
+                >
+                  <div className="text-sm font-semibold text-teal-800">
+                    {isAdmin ? 'Blog CMS Admin' : 'Blog CMS Sign-In'}
+                  </div>
+                  <div className="text-xs text-slate-500 mt-0.5">
+                    {isAdmin
+                      ? 'Manage drafts, schedule & analytics'
+                      : 'Editorial console & publishing login'}
+                  </div>
+                </button>
               </div>
             )}
           </div>
@@ -566,15 +568,13 @@ export const Navbar: React.FC<NavbarProps> = ({
                 >
                   APN Portal
                 </button>
-                {isAdmin && (
-                  <button
-                    type="button"
-                    onClick={() => navigateAndClose('admin-blogs')}
-                    className="block w-full text-left py-1.5 text-sm font-semibold text-teal-800"
-                  >
-                    Blog CMS Admin
-                  </button>
-                )}
+                <button
+                  type="button"
+                  onClick={() => navigateAndClose('admin-blogs')}
+                  className="block w-full text-left py-1.5 text-sm font-semibold text-teal-800"
+                >
+                  {isAdmin ? 'Blog CMS Admin' : 'Blog CMS Sign-In'}
+                </button>
               </div>
             )}
           </div>

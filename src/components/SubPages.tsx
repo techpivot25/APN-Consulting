@@ -2109,16 +2109,18 @@ export const SubPages: React.FC<SubPagesProps> = ({
                 </p>
               </div>
 
-              {isAdmin && (
-                <button
-                  type="button"
-                  onClick={() => onNavigate('admin-blogs')}
-                  className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-teal-600 hover:bg-teal-500 rounded-lg transition-colors whitespace-nowrap shrink-0 self-start lg:self-auto"
-                >
-                  <span>Manage Blogs (CMS Admin)</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              )}
+              <button
+                type="button"
+                onClick={() => onNavigate('admin-blogs')}
+                className={`inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 self-start lg:self-auto ${
+                  isAdmin
+                    ? 'text-white bg-teal-600 hover:bg-teal-500'
+                    : 'text-slate-200 bg-slate-900 hover:bg-slate-800 border border-slate-700'
+                }`}
+              >
+                <span>{isAdmin ? 'Manage Blogs (CMS Admin)' : 'Blog CMS Sign-In'}</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
             </div>
           </div>
         </div>

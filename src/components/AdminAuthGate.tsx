@@ -59,7 +59,7 @@ export const AdminAuthGate: React.FC<AdminAuthGateProps> = ({
           {authError && (
             <div
               role="alert"
-              className="mb-5 p-3.5 rounded-lg bg-red-50 border border-red-200 text-xs font-medium text-red-800"
+              className="mb-5 p-3.5 rounded-lg bg-red-50 border border-red-200 text-xs leading-relaxed font-medium text-red-800"
             >
               {authError}
             </div>

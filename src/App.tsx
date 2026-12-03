@@ -463,10 +463,29 @@ export default function App() {
     try {
       await signInWithPopup(auth, googleProvider);
     } catch (err) {
+      const code =
+        typeof err === 'object' && err !== null && 'code' in err
+          ? String((err as { code?: unknown }).code)
+          : '';
       const msg = err instanceof Error ? err.message : 'Unable to complete Google sign-in.';
-      if (!msg.includes('popup-closed-by-user')) {
-        setAuthError(msg);
+      if (code === 'auth/popup-closed-by-user' || msg.includes('popup-closed-by-user')) {
+        return;
       }
+      if (code === 'auth/unauthorized-domain' || msg.includes('unauthorized-domain')) {
+        const host = window.location.hostname || 'this domain';
+        setAuthError(
+          `Domain "${host}" is not authorized for Firebase Google Sign-In. Add "${host}" under Firebase Console -> Authentication -> Settings -> Authorized domains, then retry.`
+        );
+        return;
+      }
+      if (code === 'auth/popup-blocked' || msg.includes('popup-blocked')) {
+        const host = window.location.hostname || 'this site';
+        setAuthError(
+          `Browser blocked the Google sign-in popup. Please allow popups for ${host} and try again.`
+        );
+        return;
+      }
+      setAuthError(msg);
     }
   };
 
