@@ -72,8 +72,6 @@ export const AboutServicesMetricsSection: React.FC<AboutServicesMetricsProps> = 
   onNavigate,
   onOpenConsultation,
 }) => {
-  const [featuredService, ...otherServices] = SERVICES_OVERVIEW;
-
   return (
     <>
       {/* About Us: Setting Industry Standards */}
@@ -174,91 +172,71 @@ export const AboutServicesMetricsSection: React.FC<AboutServicesMetricsProps> = 
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            {/* Featured ServiceNow Card */}
-            <div className="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-8 flex flex-col justify-between">
-              <div>
-                <div className="flex items-center justify-between text-xs font-medium text-slate-500 mb-4">
-                  <span className="font-mono text-teal-800 tabular-nums">
-                    {featuredService.index}. {featuredService.subtitle}
-                  </span>
-                  <span>Core Enterprise Practice</span>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+            {SERVICES_OVERVIEW.map((service) => (
+              <div
+                key={service.id}
+                className="bg-white border border-slate-200 rounded-2xl p-7 sm:p-8 flex flex-col justify-between hover:border-teal-700/40 transition-colors"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-3 text-xs font-medium text-slate-500 mb-4">
+                    <span className="font-mono text-teal-800 tabular-nums">
+                      {service.index}. {service.subtitle}
+                    </span>
+                    {service.featured && (
+                      <span className="text-slate-500">Core Enterprise Practice</span>
+                    )}
+                  </div>
+
+                  <h3 className="font-display text-2xl font-bold text-slate-950 mb-3">
+                    {service.title}
+                  </h3>
+
+                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">
+                    {service.description}
+                  </p>
+
+                  <ul className="space-y-2.5 mb-8">
+                    {service.highlightPoints.map((point) => (
+                      <li
+                        key={point}
+                        className="flex items-start gap-2.5 text-sm text-slate-700"
+                      >
+                        <Check className="w-4 h-4 text-teal-700 mt-0.5 shrink-0" />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
 
-                <h3 className="font-display text-2xl sm:text-3xl font-bold text-slate-950 mb-4">
-                  {featuredService.title}
-                </h3>
+                <div className="flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-slate-100">
+                  <button
+                    type="button"
+                    onClick={() => onNavigate(service.route)}
+                    className={`inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white rounded-lg transition-colors whitespace-nowrap shrink-0 ${
+                      service.featured
+                        ? 'bg-teal-700 hover:bg-teal-800'
+                        : 'bg-slate-900 hover:bg-slate-800'
+                    }`}
+                  >
+                    <span>{service.ctaLabel}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
 
-                <p className="text-base text-slate-600 leading-relaxed mb-6">
-                  {featuredService.description}
-                </p>
-
-                <ul className="space-y-2.5 mb-8">
-                  {featuredService.highlightPoints.map((point) => (
-                    <li
-                      key={point}
-                      className="flex items-start gap-2.5 text-sm text-slate-700"
+                  {service.featured && (
+                    <a
+                      href={COMPANY_CONTACT.nowEdgeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm font-semibold text-slate-700 hover:text-teal-800 inline-flex items-center gap-1"
                     >
-                      <Check className="w-4 h-4 text-teal-700 mt-0.5 shrink-0" />
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-4 pt-6 border-t border-slate-100">
-                <button
-                  type="button"
-                  onClick={() => onNavigate(featuredService.route)}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg transition-colors whitespace-nowrap shrink-0"
-                >
-                  <span>{featuredService.ctaLabel}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-                <a
-                  href={COMPANY_CONTACT.nowEdgeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm font-semibold text-slate-700 hover:text-teal-800 inline-flex items-center gap-1"
-                >
-                  <span>NowEdge Framework</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </a>
-              </div>
-            </div>
-
-            {/* Secondary Practice Column */}
-            <div className="lg:col-span-5 grid grid-cols-1 gap-6">
-              {otherServices.map((service) => (
-                <div
-                  key={service.id}
-                  className="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col justify-between hover:border-teal-700/40 transition-colors"
-                >
-                  <div>
-                    <div className="text-xs font-medium text-slate-500 mb-2">
-                      <span className="font-mono text-teal-800 tabular-nums">{service.index}.</span>{' '}
-                      <span aria-hidden="true">·</span> <span>{service.subtitle}</span>
-                    </div>
-                    <h3 className="font-display text-xl font-bold text-slate-950 mb-2">
-                      {service.title}
-                    </h3>
-                    <p className="text-sm text-slate-600 leading-relaxed mb-4">
-                      {service.description}
-                    </p>
-                  </div>
-                  <div className="flex items-center justify-between pt-3 border-t border-slate-100">
-                    <button
-                      type="button"
-                      onClick={() => onNavigate(service.route)}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-800 hover:text-teal-950 transition-colors"
-                    >
-                      <span>{service.ctaLabel}</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </button>
-                  </div>
+                      <span>NowEdge Framework</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  )}
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
