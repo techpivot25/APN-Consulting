@@ -1,0 +1,258 @@
+{
+  "entities": {
+    "BlogPost": {
+      "title": "BlogPost",
+      "description": "APN Consulting editorial article managed exclusively by authorized CMS administrators and readable publicly only when published.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique article identifier matching the Firestore document ID."
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "pattern": "^[a-z0-9\\-]+$",
+          "description": "URL-safe lowercase slug for the article."
+        },
+        "sourceUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Optional canonical external URL on apnconsultinginc.com."
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Practice category tag."
+        },
+        "date": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Human-readable publication date label or Draft."
+        },
+        "readTime": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Estimated reading time label."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "description": "Article headline."
+        },
+        "excerpt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600,
+          "description": "Short summary displayed on article listing cards."
+        },
+        "author": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Display name of the article author."
+        },
+        "authorRole": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Role or advisory practice of the author."
+        },
+        "image": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Optional featured cover image path or URL."
+        },
+        "imageAlt": {
+          "type": "string",
+          "maxLength": 240,
+          "description": "Optional accessible image alternative text."
+        },
+        "introParagraphs": {
+          "type": "array",
+          "description": "Ordered list of introductory narrative paragraphs (1 to 30 entries)."
+        },
+        "sections": {
+          "type": "array",
+          "description": "Ordered list of structured article sections (0 to 30 entries)."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["published", "draft", "scheduled"],
+          "description": "Workflow publication state."
+        },
+        "scheduledFor": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Optional ISO local datetime string for scheduled publication."
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the administrator who created the post."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest update."
+        }
+      },
+      "required": [
+        "id",
+        "slug",
+        "category",
+        "date",
+        "readTime",
+        "title",
+        "excerpt",
+        "author",
+        "authorRole",
+        "introParagraphs",
+        "sections",
+        "status",
+        "authorId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BlogAnalyticsDoc": {
+      "title": "BlogAnalyticsDoc",
+      "description": "Administrator-only editorial traffic and engagement metrics per blog article.",
+      "type": "object",
+      "properties": {
+        "blogId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "views": {
+          "type": "integer"
+        },
+        "portalReads": {
+          "type": "integer"
+        },
+        "avgReadSeconds": {
+          "type": "integer"
+        },
+        "shares": {
+          "type": "integer"
+        },
+        "dailyViews": {
+          "type": "array",
+          "description": "Fixed 7-element daily traffic array."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "blogId",
+        "views",
+        "portalReads",
+        "avgReadSeconds",
+        "shares",
+        "dailyViews",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized CMS administrator identity record.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "addedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "displayName", "addedBy", "createdAt"]
+    },
+    "SiteMetadata": {
+      "title": "SiteMetadata",
+      "description": "CMS seed synchronization status document.",
+      "type": "object",
+      "properties": {
+        "seeded": {
+          "type": "boolean"
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["seeded", "updatedBy", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/blogs/{blogId}": {
+      "schema": {
+        "$ref": "#/entities/BlogPost"
+      },
+      "description": "Editorial blog articles; published articles are readable by visitors, while drafts, scheduled posts, and all mutations are restricted strictly to verified administrators."
+    },
+    "/blogAnalytics/{blogId}": {
+      "schema": {
+        "$ref": "#/entities/BlogAnalyticsDoc"
+      },
+      "description": "Admin-only article traffic and engagement analytics."
+    },
+    "/admins/{adminUid}": {
+      "schema": {
+        "$ref": "#/entities/AdminUser"
+      },
+      "description": "Authorized CMS administrator allowlist managed by the primary owner."
+    },
+    "/siteMeta/{metaId}": {
+      "schema": {
+        "$ref": "#/entities/SiteMetadata"
+      },
+      "description": "CMS seed synchronization state document."
+    }
+  }
+}

@@ -1,0 +1,234 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Default-Deny Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ---------------- Global Security Helpers ----------------
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedEmail() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    // Bootstrapped primary owner email from runtime metadata
+    function isBootstrappedAdmin() {
+      return isVerifiedEmail() && request.auth.token.email == 'jobhatia78@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerifiedEmail() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // ---------------- Validation Blueprints ----------------
+    function isValidBlogSection(sec) {
+      return sec is map
+        && sec.keys().hasAll(['heading', 'paragraphs'])
+        && sec.keys().hasOnly(['heading', 'paragraphs', 'bullets'])
+        && sec.heading is string && sec.heading.size() >= 1 && sec.heading.size() <= 300
+        && sec.paragraphs is list && sec.paragraphs.size() <= 30
+        && (sec.paragraphs.size() == 0 || (sec.paragraphs[0] is string && sec.paragraphs[0].size() <= 5000))
+        && (!('bullets' in sec) || (
+          sec.bullets is list && sec.bullets.size() <= 30 &&
+          (sec.bullets.size() == 0 || (sec.bullets[0] is string && sec.bullets[0].size() <= 1000))
+        ));
+    }
+
+    function isValidBlogPost(data, blogId) {
+      return data.keys().hasAll([
+          'id', 'slug', 'category', 'date', 'readTime', 'title', 'excerpt',
+          'author', 'authorRole', 'introParagraphs', 'sections', 'status',
+          'authorId', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'slug', 'sourceUrl', 'category', 'date', 'readTime', 'title',
+          'excerpt', 'author', 'authorRole', 'image', 'imageAlt',
+          'introParagraphs', 'sections', 'status', 'scheduledFor',
+          'authorId', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id) && data.id == blogId
+        && data.slug is string && data.slug.size() >= 1 && data.slug.size() <= 160 && data.slug.matches('^[a-z0-9\\-]+$')
+        && (!('sourceUrl' in data) || (data.sourceUrl is string && data.sourceUrl.size() <= 500))
+        && data.category is string && data.category.size() >= 1 && data.category.size() <= 80
+        && data.date is string && data.date.size() >= 1 && data.date.size() <= 60
+        && data.readTime is string && data.readTime.size() >= 1 && data.readTime.size() <= 40
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 240
+        && data.excerpt is string && data.excerpt.size() >= 1 && data.excerpt.size() <= 600
+        && data.author is string && data.author.size() >= 1 && data.author.size() <= 120
+        && data.authorRole is string && data.authorRole.size() >= 1 && data.authorRole.size() <= 120
+        && (!('image' in data) || (data.image is string && data.image.size() <= 500))
+        && (!('imageAlt' in data) || (data.imageAlt is string && data.imageAlt.size() <= 240))
+        && data.introParagraphs is list && data.introParagraphs.size() >= 1 && data.introParagraphs.size() <= 30
+        && data.introParagraphs[0] is string && data.introParagraphs[0].size() <= 5000
+        && data.sections is list && data.sections.size() <= 30
+        && (data.sections.size() == 0 || isValidBlogSection(data.sections[0]))
+        && data.status in ['published', 'draft', 'scheduled']
+        && (!('scheduledFor' in data) || (data.scheduledFor is string && data.scheduledFor.size() <= 64))
+        && isValidId(data.authorId)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBlogAnalytics(data, blogId) {
+      return data.keys().hasAll(['blogId', 'views', 'portalReads', 'avgReadSeconds', 'shares', 'dailyViews', 'updatedAt'])
+        && data.keys().hasOnly(['blogId', 'views', 'portalReads', 'avgReadSeconds', 'shares', 'dailyViews', 'updatedAt'])
+        && isValidId(data.blogId) && data.blogId == blogId
+        && data.views is int && data.views >= 0
+        && data.portalReads is int && data.portalReads >= 0
+        && data.avgReadSeconds is int && data.avgReadSeconds >= 0 && data.avgReadSeconds <= 86400
+        && data.shares is int && data.shares >= 0
+        && data.dailyViews is list && data.dailyViews.size() == 7
+        && data.dailyViews[0] is int && data.dailyViews[0] >= 0
+        && data.dailyViews[1] is int && data.dailyViews[1] >= 0
+        && data.dailyViews[2] is int && data.dailyViews[2] >= 0
+        && data.dailyViews[3] is int && data.dailyViews[3] >= 0
+        && data.dailyViews[4] is int && data.dailyViews[4] >= 0
+        && data.dailyViews[5] is int && data.dailyViews[5] >= 0
+        && data.dailyViews[6] is int && data.dailyViews[6] >= 0
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAdminUser(data, adminUid) {
+      return data.keys().hasAll(['uid', 'email', 'displayName', 'addedBy', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'email', 'displayName', 'addedBy', 'createdAt'])
+        && isValidId(data.uid) && data.uid == adminUid
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 254
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120
+        && isValidId(data.addedBy)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidSiteMeta(data) {
+      return data.keys().hasAll(['seeded', 'updatedBy', 'updatedAt'])
+        && data.keys().hasOnly(['seeded', 'updatedBy', 'updatedAt'])
+        && data.seeded is bool
+        && isValidId(data.updatedBy)
+        && data.updatedAt is timestamp;
+    }
+
+    // ---------------- Collection Rules ----------------
+
+    // 1. Editorial Blog Articles
+    match /blogs/{blogId} {
+      allow get: if isValidId(blogId) && (resource.data.status == 'published' || isAdmin());
+      allow list: if resource.data.status == 'published'
+        || isBootstrappedAdmin()
+        || (isVerifiedEmail() && resource.data.authorId == request.auth.uid);
+
+      allow create: if isVerifiedEmail()
+        && isValidId(blogId)
+        && isValidBlogPost(incoming(), blogId)
+        && isAdmin()
+        && incoming().authorId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedEmail()
+        && isValidId(blogId)
+        && isValidBlogPost(incoming(), blogId)
+        && isAdmin()
+        && incoming().id == existing().id
+        && incoming().authorId == existing().authorId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'slug', 'sourceUrl', 'category', 'date', 'readTime', 'title',
+          'excerpt', 'author', 'authorRole', 'image', 'imageAlt',
+          'introParagraphs', 'sections', 'status', 'scheduledFor', 'updatedAt'
+        ]);
+
+      allow delete: if isVerifiedEmail() && isValidId(blogId) && isAdmin();
+    }
+
+    // 2. Admin-Only Editorial Analytics
+    match /blogAnalytics/{blogId} {
+      allow get: if isVerifiedEmail() && isValidId(blogId) && isAdmin();
+      allow list: if isBootstrappedAdmin();
+
+      allow create: if isVerifiedEmail()
+        && isValidId(blogId)
+        && isValidBlogAnalytics(incoming(), blogId)
+        && isAdmin()
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedEmail()
+        && isValidId(blogId)
+        && isValidBlogAnalytics(incoming(), blogId)
+        && isAdmin()
+        && incoming().blogId == existing().blogId
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'views', 'portalReads', 'avgReadSeconds', 'shares', 'dailyViews', 'updatedAt'
+        ]);
+
+      allow delete: if isVerifiedEmail() && isValidId(blogId) && isAdmin();
+    }
+
+    // 3. Authorized Administrators Allowlist (PII-isolated)
+    match /admins/{adminUid} {
+      allow get: if isVerifiedEmail() && isValidId(adminUid) && (
+        isBootstrappedAdmin() || request.auth.uid == adminUid
+      );
+      allow list: if isBootstrappedAdmin();
+
+      allow create: if isBootstrappedAdmin()
+        && isValidId(adminUid)
+        && isValidAdminUser(incoming(), adminUid)
+        && incoming().addedBy == request.auth.uid
+        && incoming().createdAt == request.time;
+
+      allow update: if isBootstrappedAdmin()
+        && isValidId(adminUid)
+        && isValidAdminUser(incoming(), adminUid)
+        && incoming().uid == existing().uid
+        && incoming().addedBy == existing().addedBy
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['email', 'displayName']);
+
+      allow delete: if isBootstrappedAdmin() && isValidId(adminUid);
+    }
+
+    // 4. CMS Seed Synchronization State
+    match /siteMeta/{metaId} {
+      allow get: if isValidId(metaId) && metaId == 'blogCms';
+      allow list: if isBootstrappedAdmin();
+
+      allow create: if isVerifiedEmail()
+        && isValidId(metaId) && metaId == 'blogCms'
+        && isValidSiteMeta(incoming())
+        && isAdmin()
+        && incoming().updatedBy == request.auth.uid
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedEmail()
+        && isValidId(metaId) && metaId == 'blogCms'
+        && isValidSiteMeta(incoming())
+        && isAdmin()
+        && incoming().updatedBy == request.auth.uid
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['seeded', 'updatedBy', 'updatedAt']);
+
+      allow delete: if false;
+    }
+  }
+}
