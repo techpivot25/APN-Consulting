@@ -1577,6 +1577,80 @@ export const GCC_PAGE_DATA = {
   ],
 };
 
+export const SUSTAINABILITY_CSR_DATA = {
+  pageSubtitle:
+    'Maintaining a balanced environment, uplifting our local communities through Trenton Area Soup Kitchen and Pencils of Promise, and upholding ethical labor standards worldwide.',
+  sustainableLiving: {
+    heading: 'Sustainable Living & Environmental Stewardship',
+    image: '/assets/csr/sustainability-hero.jpg',
+    imageAlt: 'Hand cradling a young green seedling growing in rich soil',
+    paragraphs: [
+      'Sustainable living is reflected in actions and conduct that help maintain a balanced environment in which we can make optimal use of resources with a minimal impact to our ecology so we may enhance our current and future potential to meet human needs.',
+      'APN recognizes that it is an integral part of the larger supply chain that links the vendor-client-customer ecosystem. We understand that we have a direct and real impact to our customers’ business and their customers in turn.',
+      'Through sustainable practices we pay mindful attention to how we utilize resources, reduce wastage, and measure progress. Some examples of our sustainability initiatives are:',
+    ],
+    initiatives: [
+      'Printing documents only when absolutely necessary.',
+      'Phasing out use of disposable plates, cups, & cutlery.',
+      'Using efficient faucets.',
+      'Using reusable water bottles.',
+      'Shutting off lights when room is not in use. Using energy efficient lighting.',
+      'Recycling paper, plastic, glass, metal, old computers, printers, toners & batteries.',
+      'Building awareness and propagating sustainable practices at home and within our community.',
+    ],
+    cdpStatement:
+      'We have sustainability advocates and stewards who are charged with the responsibility to encourage, foster, monitor, measure and report on metrics. We have well defined areas of measurement and plan to report our progress on The Carbon Disclosure Project.',
+  },
+  csrOverview: {
+    heading: 'Corporate Social Responsibility',
+    image: '/assets/csr/environmental-living.jpg',
+    imageAlt: 'Community members forming a circle together on green grass',
+    paragraphs: [
+      'We believe everyone should make positive contributions to society and the environment in order to make the world a better place for future generations. As an organization, we have structured ourselves to inspire employees to be agents of social change and encourage staff to work towards social goals in order to feel good about their role in society. Our goal is to instill a strong sense of moral responsibility in both work-related and social interactions, now and for the long term.',
+      'To achieve this objective, we lead by example; working with corporate charity partners and matching donations with employee goals. We also encourage staff to explore their own passion by getting involved in their charity of choice and providing yearly volunteer hours.',
+    ],
+  },
+  trentonSoupKitchen: {
+    heading: 'Trenton Soup Kitchen',
+    image: '/assets/csr/trenton-soup-kitchen.jpg',
+    imageAlt: 'APN Consulting team volunteering outside the Trenton Area Soup Kitchen (TASK)',
+    linkUrl: 'https://www.trentonsoupkitchen.org/',
+    linkLabel: 'Learn more about the Trenton Area Soup Kitchen (TASK)',
+    paragraphs: [
+      'Along with our parent company, APN Consulting, we volunteered at our local soup kitchen in Trenton. It was a humbling experience to give back to the Trenton community by helping feed the hungry.',
+      'TASK is always looking for volunteers; if you are interested please visit their website for more information.',
+    ],
+  },
+  charityPartner: {
+    heading: 'Our Corporate Charity Partner',
+    partnerName: 'Pencils of Promise',
+    logo: '/assets/csr/pencils-of-promise-logo.png',
+    logoAlt: 'Pencils of Promise corporate charity partner logo',
+    schoolImage: '/assets/csr/pencils-of-promise-school.png',
+    schoolImageAlt:
+      'School building completed with Pencils of Promise in Aflao-Agblekpui, Ghana serving 266 students',
+    paragraphs: [
+      'APN Consulting is proud to partner with Pencils of Promise to further our goal of helping children around the world gain access to quality education. Pencils of Promise (“PoP”) works with communities across the globe to build schools and create programs that provide educational opportunities. To date, PoP has built over 300 schools and helped more than 30,000 students throughout Laos, Guatemala and Ghana.',
+      'We are thrilled to announce that we completed our first project in Aflao-Agblekpui Ghana. This school serves 266 students! The community currently utilizes mud and thatch buildings for most of the students, and the rest assemble outside beneath a large mango tree with little protection from the hot sun. Please check our blog for updates on this important project.',
+      'APN Consulting is proud to support the work of this important organization, and hope you will join us to help support children around the world through Pencils of Promise!',
+    ],
+  },
+  ethicalLabor: {
+    heading: 'APN’s Commitment to Ethical Labor Practices and Worker Wellbeing',
+    paragraphs: [
+      'At APN, we are dedicated to upholding the highest standards of ethical conduct in all aspects of our operations, including our supply chain. We actively work to eliminate any forms of slavery, forced labor, or child labor, ensuring that all workers involved in our business processes are treated with respect and dignity. Our approach to worker health and safety emphasizes maintaining safe working conditions and promoting overall wellbeing across every facet of our operations.',
+      'To achieve these goals, we follow globally recognized standards and frameworks, such as the UN Global Compact and the International Labour Organization (ILO) conventions. We ensure transparency through regular auditing of our supply chain and commit to corrective action if any violations are identified.',
+      'At APN, we believe that a sustainable business is one that prioritizes human rights and actively works to improve the welfare of all its stakeholders. Through our ongoing commitment to ethical labor practices and transparent reporting, we aim to lead by example in creating a positive and sustainable impact.',
+    ],
+    standards: [
+      'UN Global Compact Alignment',
+      'International Labour Organization (ILO) Conventions',
+      'Zero Tolerance for Forced or Child Labor',
+      'Regular Supply Chain Audits & Transparent Reporting',
+    ],
+  },
+};
+
 export const OPEN_JOBS: JobListing[] = [
   {
     id: 'job-sn-arch',

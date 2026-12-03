@@ -57,7 +57,7 @@ const ROUTE_TO_PATH: Record<PageRoute, string> = {
   home: '/',
   'about-why': '/about',
   'about-diversity': '/about/diversity',
-  'about-sustainability': '/about/sustainability',
+  'about-sustainability': '/about/csr',
   'services-servicenow': '/services/servicenow',
   'services-staffing': '/services/staffing',
   'services-gcc': '/services/global-capability-center',
@@ -80,6 +80,9 @@ function getRouteFromLocation(): PageRoute {
   }
   if (candidate.startsWith('/blog')) {
     return 'resources-blog';
+  }
+  if (candidate === '/about/sustainability' || candidate === '/sustainability-csr') {
+    return 'about-sustainability';
   }
   if (candidate === '/global-capability-center') {
     return 'services-gcc';
@@ -419,6 +422,8 @@ export default function App() {
       document.title = 'Staffing Services | APN Consulting, Inc.';
     } else if (route === 'services-servicenow') {
       document.title = 'ServiceNow | APN Consulting, Inc.';
+    } else if (route === 'about-sustainability') {
+      document.title = 'Sustainability & CSR | APN Consulting, Inc.';
     } else {
       document.title = 'APN Consulting, Inc. | ServiceNow & Enterprise IT Staffing';
     }

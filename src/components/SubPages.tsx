@@ -25,6 +25,7 @@ import {
   OPEN_JOBS,
   SERVICENOW_SUBSECTIONS,
   STAFFING_PAGE_DATA,
+  SUSTAINABILITY_CSR_DATA,
   WEBINARS,
 } from '../data/apnData';
 import { User } from 'firebase/auth';
@@ -154,8 +155,7 @@ export const SubPages: React.FC<SubPagesProps> = ({
                 'Two decades of disciplined IT staffing excellence paired with certified ServiceNow consulting, India GCC enablement, and NowEdge delivery accelerators.'}
               {route === 'about-diversity' &&
                 'A certified Minority-Owned Business Enterprise (MBE) integrating diversity, equity, and inclusive workforce partnerships across every level of our operations.'}
-              {route === 'about-sustainability' &&
-                'Advancing responsible corporate citizenship, energy-conscious cloud architectures, and community STEM mentorship across our global offices.'}
+              {route === 'about-sustainability' && SUSTAINABILITY_CSR_DATA.pageSubtitle}
             </p>
 
             <div className="flex flex-wrap gap-2 mt-8">
@@ -413,56 +413,249 @@ export const SubPages: React.FC<SubPagesProps> = ({
           )}
 
           {route === 'about-sustainability' && (
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-              <div className="lg:col-span-7 space-y-6">
-                <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-950">
-                  Environmental Stewardship &amp; Corporate Social Responsibility
-                </h2>
-                <p className="text-base text-slate-600 leading-relaxed">
-                  We measure success not only by SLA performance, but by how responsibly we
-                  operate across New Jersey, Toronto, London, and Hyderabad—supporting greener IT
-                  operations and local community education.
-                </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <div className="p-5 rounded-xl bg-slate-50 border border-slate-200">
-                    <h3 className="font-display font-bold text-slate-950 mb-2">
-                      Sustainable Cloud &amp; ITAM
-                    </h3>
-                    <p className="text-sm text-slate-600">
-                      Helping clients decommission idle cloud compute and extend hardware lifecycles
-                      through ServiceNow IT Asset Management and ITOM visibility.
+            <div className="space-y-16">
+              {/* 1. Sustainable Living & Environmental Stewardship */}
+              <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+                <div className="lg:col-span-7 space-y-5 flex flex-col justify-center">
+                  <p className="text-sm font-semibold text-teal-800">
+                    Environmental Responsibility
+                  </p>
+                  <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-950">
+                    {SUSTAINABILITY_CSR_DATA.sustainableLiving.heading}
+                  </h2>
+                  {SUSTAINABILITY_CSR_DATA.sustainableLiving.paragraphs.map((p) => (
+                    <p key={p} className="text-base text-slate-600 leading-relaxed">
+                      {p}
                     </p>
+                  ))}
+                  <ul className="space-y-2.5 pt-1">
+                    {SUSTAINABILITY_CSR_DATA.sustainableLiving.initiatives.map((item) => (
+                      <li key={item} className="flex items-start gap-2.5 text-sm text-slate-700">
+                        <Check className="w-4 h-4 text-teal-700 mt-0.5 shrink-0" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="text-sm text-slate-600 leading-relaxed pt-2 border-t border-slate-200">
+                    {SUSTAINABILITY_CSR_DATA.sustainableLiving.cdpStatement}
+                  </p>
+                </div>
+
+                <div className="lg:col-span-5 flex flex-col gap-5 min-w-0">
+                  <div className="relative w-full rounded-2xl overflow-hidden border border-slate-200 aspect-[3/2] lg:aspect-auto lg:flex-1 lg:min-h-[260px]">
+                    <SafeImage
+                      src={SUSTAINABILITY_CSR_DATA.sustainableLiving.image}
+                      alt={SUSTAINABILITY_CSR_DATA.sustainableLiving.imageAlt}
+                      className="w-full h-full lg:absolute lg:inset-0 object-cover"
+                      fallbackTitle="Sustainable Living"
+                      fallbackSubtitle="APN Environmental Stewardship"
+                    />
                   </div>
-                  <div className="p-5 rounded-xl bg-slate-50 border border-slate-200">
-                    <h3 className="font-display font-bold text-slate-950 mb-2">
-                      STEM &amp; Community Outreach
+                  <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200">
+                    <h3 className="font-display text-base font-bold text-slate-950 mb-1.5">
+                      Carbon Disclosure &amp; Resource Measurement
                     </h3>
-                    <p className="text-sm text-slate-600">
-                      Pro-bono workflow advisory for regional nonprofits and university mentorship
-                      programs near our Monmouth Junction headquarters.
+                    <p className="text-xs text-slate-600 leading-relaxed">
+                      Dedicated sustainability advocates and stewards monitor, measure, and report
+                      progress across our offices and supply ecosystem.
                     </p>
                   </div>
                 </div>
-              </div>
-              <div className="lg:col-span-5 p-6 rounded-2xl bg-slate-50 border border-slate-200">
-                <h3 className="font-display text-lg font-bold text-slate-950 mb-3">
-                  ESG &amp; Governance Commitments
-                </h3>
-                <ul className="space-y-3 text-sm text-slate-700">
-                  <li className="flex items-start gap-2.5">
-                    <Check className="w-4 h-4 text-teal-700 mt-0.5 shrink-0" />
-                    <span>Paperless digital onboarding and e-signature compliance globally</span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <Check className="w-4 h-4 text-teal-700 mt-0.5 shrink-0" />
-                    <span>Hybrid-first collaboration reducing unnecessary commuter emissions</span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <Check className="w-4 h-4 text-teal-700 mt-0.5 shrink-0" />
-                    <span>Transparent ethics, data privacy, and ISO-aligned security controls</span>
-                  </li>
-                </ul>
-              </div>
+              </section>
+
+              {/* 2. Corporate Social Responsibility */}
+              <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch pt-12 border-t border-slate-200">
+                <div className="lg:col-span-5 w-full min-w-0 relative rounded-2xl overflow-hidden border border-slate-200 aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[320px]">
+                  <SafeImage
+                    src={SUSTAINABILITY_CSR_DATA.csrOverview.image}
+                    alt={SUSTAINABILITY_CSR_DATA.csrOverview.imageAlt}
+                    className="w-full h-full lg:absolute lg:inset-0 object-cover"
+                    fallbackTitle="Corporate Social Responsibility"
+                    fallbackSubtitle="Employees as Agents of Social Change"
+                  />
+                </div>
+                <div className="lg:col-span-7 flex flex-col justify-center space-y-5">
+                  <p className="text-sm font-semibold text-teal-800">Agents of Social Change</p>
+                  <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-950">
+                    {SUSTAINABILITY_CSR_DATA.csrOverview.heading}
+                  </h2>
+                  {SUSTAINABILITY_CSR_DATA.csrOverview.paragraphs.map((p) => (
+                    <p key={p} className="text-base text-slate-600 leading-relaxed">
+                      {p}
+                    </p>
+                  ))}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                    <div className="p-5 rounded-xl bg-slate-50 border border-slate-200">
+                      <h3 className="font-display text-sm font-bold text-slate-950 mb-1">
+                        Employee Donation Matching
+                      </h3>
+                      <p className="text-xs text-slate-600 leading-relaxed">
+                        Partnering with corporate charities and matching employee contributions
+                        toward community impact goals.
+                      </p>
+                    </div>
+                    <div className="p-5 rounded-xl bg-slate-50 border border-slate-200">
+                      <h3 className="font-display text-sm font-bold text-slate-950 mb-1">
+                        Yearly Volunteer Hours
+                      </h3>
+                      <p className="text-xs text-slate-600 leading-relaxed">
+                        Encouraging team members across every office to champion the charitable
+                        causes they care about most.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              {/* 3. Trenton Soup Kitchen (TASK) */}
+              <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch pt-12 border-t border-slate-200">
+                <div className="lg:col-span-6 flex flex-col justify-center space-y-5">
+                  <p className="text-sm font-semibold text-teal-800">Local Community Outreach</p>
+                  <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-950">
+                    {SUSTAINABILITY_CSR_DATA.trentonSoupKitchen.heading}
+                  </h2>
+                  {SUSTAINABILITY_CSR_DATA.trentonSoupKitchen.paragraphs.map((p) => (
+                    <p key={p} className="text-base text-slate-600 leading-relaxed">
+                      {p}
+                    </p>
+                  ))}
+                  <div className="pt-2">
+                    <a
+                      href={SUSTAINABILITY_CSR_DATA.trentonSoupKitchen.linkUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-800 hover:text-teal-950 underline underline-offset-4"
+                    >
+                      <span>{SUSTAINABILITY_CSR_DATA.trentonSoupKitchen.linkLabel}</span>
+                      <ArrowUpRight className="w-4 h-4" />
+                    </a>
+                  </div>
+                </div>
+
+                <div className="lg:col-span-6 w-full min-w-0 relative rounded-2xl overflow-hidden border border-slate-200 aspect-[16/9] lg:aspect-auto lg:h-full lg:min-h-[300px]">
+                  <SafeImage
+                    src={SUSTAINABILITY_CSR_DATA.trentonSoupKitchen.image}
+                    alt={SUSTAINABILITY_CSR_DATA.trentonSoupKitchen.imageAlt}
+                    className="w-full h-full lg:absolute lg:inset-0 object-cover"
+                    fallbackTitle="Trenton Area Soup Kitchen (TASK)"
+                    fallbackSubtitle="APN Consulting Volunteers"
+                  />
+                </div>
+              </section>
+
+              {/* 4. Our Corporate Charity Partner: Pencils of Promise */}
+              <section className="pt-12 border-t border-slate-200">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+                  <div className="lg:col-span-6 w-full min-w-0 relative rounded-2xl overflow-hidden border border-slate-200 aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[340px]">
+                    <SafeImage
+                      src={SUSTAINABILITY_CSR_DATA.charityPartner.schoolImage}
+                      alt={SUSTAINABILITY_CSR_DATA.charityPartner.schoolImageAlt}
+                      className="w-full h-full lg:absolute lg:inset-0 object-cover"
+                      fallbackTitle="Aflao-Agblekpui Ghana School"
+                      fallbackSubtitle="Serving 266 Students"
+                    />
+                  </div>
+
+                  <div className="lg:col-span-6 flex flex-col justify-center space-y-5">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
+                      <div>
+                        <p className="text-sm font-semibold text-teal-800 mb-1">
+                          Global Education Initiative
+                        </p>
+                        <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-950">
+                          {SUSTAINABILITY_CSR_DATA.charityPartner.heading}
+                        </h2>
+                      </div>
+                      <div className="bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 shrink-0 self-start">
+                        <SafeImage
+                          src={SUSTAINABILITY_CSR_DATA.charityPartner.logo}
+                          alt={SUSTAINABILITY_CSR_DATA.charityPartner.logoAlt}
+                          className="h-10 w-auto object-contain"
+                          fallbackTitle="Pencils of Promise"
+                        />
+                      </div>
+                    </div>
+
+                    {SUSTAINABILITY_CSR_DATA.charityPartner.paragraphs.map((p) => (
+                      <p key={p} className="text-base text-slate-600 leading-relaxed">
+                        {p}
+                      </p>
+                    ))}
+
+                    <div className="grid grid-cols-3 gap-4 pt-2 border-t border-slate-200">
+                      <div>
+                        <div className="font-mono text-xl font-bold text-slate-950 tabular-nums">
+                          300+
+                        </div>
+                        <div className="text-xs text-slate-500">Schools Built by PoP</div>
+                      </div>
+                      <div>
+                        <div className="font-mono text-xl font-bold text-slate-950 tabular-nums">
+                          30,000+
+                        </div>
+                        <div className="text-xs text-slate-500">Students Reached</div>
+                      </div>
+                      <div>
+                        <div className="font-mono text-xl font-bold text-teal-800 tabular-nums">
+                          266
+                        </div>
+                        <div className="text-xs text-slate-500">Students in Aflao-Agblekpui</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              {/* 5. Ethical Labor Practices and Worker Wellbeing */}
+              <section className="pt-12 border-t border-slate-200">
+                <div className="p-8 sm:p-10 rounded-2xl bg-slate-950 text-white space-y-6">
+                  <div className="w-full space-y-4">
+                    <p className="text-sm font-semibold text-teal-300">
+                      Human Rights &amp; Supply Chain Governance
+                    </p>
+                    <h2 className="font-display text-2xl sm:text-3xl font-bold">
+                      {SUSTAINABILITY_CSR_DATA.ethicalLabor.heading}
+                    </h2>
+                    {SUSTAINABILITY_CSR_DATA.ethicalLabor.paragraphs.map((p) => (
+                      <p key={p} className="text-sm sm:text-base text-slate-300 leading-relaxed">
+                        {p}
+                      </p>
+                    ))}
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-4 border-t border-slate-800">
+                    {SUSTAINABILITY_CSR_DATA.ethicalLabor.standards.map((std) => (
+                      <div
+                        key={std}
+                        className="p-4 rounded-xl bg-slate-900 border border-slate-800 flex items-start gap-2.5 text-xs font-medium text-slate-200"
+                      >
+                        <ShieldCheck className="w-4 h-4 text-teal-400 mt-0.5 shrink-0" />
+                        <span>{std}</span>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="pt-4 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                      <div className="font-display text-lg font-bold">
+                        Have a Project? Let&apos;s Start Today.
+                      </div>
+                      <p className="text-xs text-slate-400">
+                        Connect with our team to discuss responsible IT delivery and CSR
+                        partnerships.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('contact')}
+                      className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-teal-600 hover:bg-teal-500 rounded-lg transition-colors whitespace-nowrap shrink-0 self-start sm:self-auto"
+                    >
+                      <span>Contact Us</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+              </section>
             </div>
           )}
         </div>
