@@ -9,7 +9,9 @@ import {
   Phone,
   Quote,
 } from 'lucide-react';
+import { motion } from 'motion/react';
 import { COMPANY_CONTACT, TESTIMONIALS } from '../data/apnData';
+import { ENTERPRISE_EASE, FadeInSection } from './MotionPrimitives';
 
 export const LetsConnectSection: React.FC<{ onOpenPrivacy: () => void }> = ({
   onOpenPrivacy,
@@ -51,7 +53,7 @@ export const LetsConnectSection: React.FC<{ onOpenPrivacy: () => void }> = ({
   return (
     <section id="lets-connect" className="py-16 lg:py-24 bg-slate-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <FadeInSection className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-5">
             <p className="text-sm font-semibold text-teal-800 mb-2">Start a Conversation</p>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-slate-950 tracking-tight mb-4">
@@ -256,17 +258,20 @@ export const LetsConnectSection: React.FC<{ onOpenPrivacy: () => void }> = ({
                   </p>
                 )}
 
-                <button
+                <motion.button
                   type="submit"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg transition-colors"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  transition={{ duration: 0.18, ease: ENTERPRISE_EASE }}
+                  className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-gradient-to-r from-teal-700 to-teal-800 hover:from-teal-600 hover:to-teal-700 rounded-lg transition-colors shadow-sm"
                 >
                   <span>Send Message</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
+                  <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+                </motion.button>
               </form>
             )}
           </div>
-        </div>
+        </FadeInSection>
       </div>
     </section>
   );
@@ -281,7 +286,7 @@ export const TestimonialsBlogConnectSection: React.FC = () => {
       {/* Testimonials Carousel */}
       <section className="py-16 lg:py-24 bg-slate-50 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
+          <FadeInSection className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
             <div>
               <p className="text-sm font-semibold text-teal-800 mb-2">Client Perspectives</p>
               <h2 className="font-display text-3xl sm:text-4xl font-bold text-slate-950 tracking-tight">
@@ -290,8 +295,10 @@ export const TestimonialsBlogConnectSection: React.FC = () => {
             </div>
 
             <div className="flex items-center gap-2">
-              <button
+              <motion.button
                 type="button"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
                 aria-label="Previous testimonial"
                 onClick={() =>
                   setTestimonialIdx(
@@ -301,9 +308,11 @@ export const TestimonialsBlogConnectSection: React.FC = () => {
                 className="w-10 h-10 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 flex items-center justify-center transition-colors"
               >
                 <ChevronLeft className="w-4 h-4" />
-              </button>
-              <button
+              </motion.button>
+              <motion.button
                 type="button"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
                 aria-label="Next testimonial"
                 onClick={() =>
                   setTestimonialIdx((prev) => (prev + 1) % TESTIMONIALS.length)
@@ -311,31 +320,39 @@ export const TestimonialsBlogConnectSection: React.FC = () => {
                 className="w-10 h-10 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 flex items-center justify-center transition-colors"
               >
                 <ChevronRight className="w-4 h-4" />
-              </button>
+              </motion.button>
             </div>
-          </div>
+          </FadeInSection>
 
-          <div className="bg-white border border-slate-200 rounded-2xl p-8 sm:p-12">
-            <Quote className="w-8 h-8 text-teal-700 mb-6" strokeWidth={1.5} />
-            <blockquote className="font-display text-xl sm:text-2xl font-medium text-slate-900 leading-relaxed max-w-4xl mb-8">
-              &ldquo;{activeTestimonial.quote}&rdquo;
-            </blockquote>
+          <FadeInSection delay={0.06}>
+            <motion.div
+              key={activeTestimonial.id}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35, ease: ENTERPRISE_EASE }}
+              className="bg-white border border-slate-200 rounded-2xl p-8 sm:p-12 transition-[box-shadow,border-color] duration-300 hover:border-teal-700/40 hover:shadow-lg hover:shadow-slate-900/5"
+            >
+              <Quote className="w-8 h-8 text-teal-700 mb-6" strokeWidth={1.5} />
+              <blockquote className="font-display text-xl sm:text-2xl font-medium text-slate-900 leading-relaxed max-w-4xl mb-8">
+                &ldquo;{activeTestimonial.quote}&rdquo;
+              </blockquote>
 
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-6 border-t border-slate-100">
-              <div>
-                <div className="font-display font-bold text-slate-950">
-                  {activeTestimonial.author}
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-6 border-t border-slate-100">
+                <div>
+                  <div className="font-display font-bold text-slate-950">
+                    {activeTestimonial.author}
+                  </div>
+                  <div className="text-sm text-slate-600">
+                    {activeTestimonial.role} <span aria-hidden="true">·</span>{' '}
+                    {activeTestimonial.company}
+                  </div>
                 </div>
-                <div className="text-sm text-slate-600">
-                  {activeTestimonial.role} <span aria-hidden="true">·</span>{' '}
-                  {activeTestimonial.company}
+                <div className="text-sm font-medium text-teal-800">
+                  Verified Outcome: {activeTestimonial.outcome}
                 </div>
               </div>
-              <div className="text-sm font-medium text-teal-800">
-                Verified Outcome: {activeTestimonial.outcome}
-              </div>
-            </div>
-          </div>
+            </motion.div>
+          </FadeInSection>
         </div>
       </section>
     </>

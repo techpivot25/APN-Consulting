@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion } from 'motion/react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -41,6 +42,7 @@ import {
 import { AdminAuthGate } from './AdminAuthGate';
 import { ApnPortalPage } from './ApnPortalPage';
 import { BlogAdminPanel } from './BlogAdminPanel';
+import { ENTERPRISE_EASE, FadeInSection, StaggerContainer, StaggerItem } from './MotionPrimitives';
 import { PricingTiersSection } from './ProcessProjectsPricingSection';
 import { SafeImage } from './SafeImage';
 import { LetsConnectSection } from './TestimonialsBlogConnectSection';
@@ -135,13 +137,18 @@ export const SubPages: React.FC<SubPagesProps> = ({
     return (
       <div className="bg-white">
         <div className="bg-slate-950 text-white py-14 lg:py-20 border-b border-slate-800">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: ENTERPRISE_EASE }}
+            className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+          >
             <button
               type="button"
               onClick={() => onNavigate('home')}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-teal-300 hover:text-white mb-6"
+              className="group inline-flex items-center gap-1.5 text-sm font-medium text-teal-300 hover:text-white mb-6 transition-colors"
             >
-              <ArrowLeft className="w-4 h-4" />
+              <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform duration-200" />
               <span>Back to Home</span>
             </button>
 
@@ -174,13 +181,13 @@ export const SubPages: React.FC<SubPagesProps> = ({
                 </button>
               ))}
             </div>
-          </div>
+          </motion.div>
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
           {route === 'about-why' && (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-              <div className="lg:col-span-7 space-y-6">
+              <FadeInSection className="lg:col-span-7 space-y-6">
                 <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-950">
                   Setting Industry Standards Across Talent and Platform Delivery
                 </h2>
@@ -190,7 +197,7 @@ export const SubPages: React.FC<SubPagesProps> = ({
                   engineering talent and delivering end-to-end ServiceNow transformation without
                   the overhead of bloated system integrators.
                 </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
+                <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2 items-stretch">
                   {[
                     {
                       title: 'Practitioner-Led Screening',
@@ -209,20 +216,26 @@ export const SubPages: React.FC<SubPagesProps> = ({
                       desc: 'Round-the-clock managed services and automated regression governance.',
                     },
                   ].map((item) => (
-                    <div key={item.title} className="p-5 rounded-xl bg-slate-50 border border-slate-200">
-                      <h3 className="font-display font-bold text-slate-950 mb-1.5">{item.title}</h3>
-                      <p className="text-sm text-slate-600 leading-relaxed">{item.desc}</p>
-                    </div>
+                    <StaggerItem key={item.title} className="flex">
+                      <motion.div
+                        whileHover={{ y: -4 }}
+                        transition={{ duration: 0.25, ease: ENTERPRISE_EASE }}
+                        className="w-full p-5 rounded-xl bg-slate-50 border border-slate-200 hover:border-teal-700/40 hover:shadow-md hover:shadow-slate-900/5 transition-[box-shadow,border-color] duration-300"
+                      >
+                        <h3 className="font-display font-bold text-slate-950 mb-1.5">{item.title}</h3>
+                        <p className="text-sm text-slate-600 leading-relaxed">{item.desc}</p>
+                      </motion.div>
+                    </StaggerItem>
                   ))}
-                </div>
-              </div>
+                </StaggerContainer>
+              </FadeInSection>
 
-              <div className="lg:col-span-5 space-y-6">
-                <div className="rounded-2xl overflow-hidden border border-slate-200 aspect-[4/3]">
+              <FadeInSection delay={0.08} className="lg:col-span-5 space-y-6">
+                <div className="group rounded-2xl overflow-hidden border border-slate-200 aspect-[4/3]">
                   <SafeImage
                     src="/src/assets/images/about_princeton_office_1796224023241.jpg"
                     alt="APN Consulting Princeton Park Corporate Center"
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                   />
                 </div>
                 <div className="p-6 rounded-2xl bg-slate-950 text-white">
@@ -232,16 +245,19 @@ export const SubPages: React.FC<SubPagesProps> = ({
                   <p className="text-sm text-slate-300 mb-4">
                     Schedule an architecture review or talent briefing with our leadership team.
                   </p>
-                  <button
+                  <motion.button
                     type="button"
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    transition={{ duration: 0.18, ease: ENTERPRISE_EASE }}
                     onClick={() => onOpenConsultation('Why APN Inquiry')}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-teal-600 hover:bg-teal-500 rounded-lg transition-colors"
+                    className="group inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-teal-600 hover:bg-teal-500 rounded-lg transition-colors"
                   >
                     <span>Free Consultation</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
+                  </motion.button>
                 </div>
-              </div>
+              </FadeInSection>
             </div>
           )}
 
@@ -315,12 +331,12 @@ export const SubPages: React.FC<SubPagesProps> = ({
                   </div>
                 </div>
 
-                <div className="lg:col-span-5 space-y-6">
-                  <div className="rounded-2xl overflow-hidden border border-slate-200 aspect-[4/3]">
+                <FadeInSection delay={0.08} className="lg:col-span-5 space-y-6">
+                  <div className="group rounded-2xl overflow-hidden border border-slate-200 aspect-[4/3]">
                     <SafeImage
                       src="/src/assets/images/hero_talent_collaboration_1796224024011.jpg"
                       alt="Diverse engineering and consulting team collaborating at APN Consulting"
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                     />
                   </div>
                   <div className="p-6 rounded-2xl bg-slate-950 text-white">
@@ -331,16 +347,19 @@ export const SubPages: React.FC<SubPagesProps> = ({
                       Partner with a certified NJ and NMSDC MBE consultancy for your ServiceNow,
                       cloud, and enterprise IT staffing programs.
                     </p>
-                    <button
+                    <motion.button
                       type="button"
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.98 }}
+                      transition={{ duration: 0.18, ease: ENTERPRISE_EASE }}
                       onClick={() => onOpenConsultation('Diversity & MBE Partnership Inquiry')}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-teal-600 hover:bg-teal-500 rounded-lg transition-colors"
+                      className="group inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-teal-600 hover:bg-teal-500 rounded-lg transition-colors"
                     >
                       <span>Request MBE Credentials</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </button>
+                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
+                    </motion.button>
                   </div>
-                </div>
+                </FadeInSection>
               </div>
 
               {/* Workforce Outreach & Supplier Diversity Grid */}
@@ -415,247 +434,270 @@ export const SubPages: React.FC<SubPagesProps> = ({
           {route === 'about-sustainability' && (
             <div className="space-y-16">
               {/* 1. Sustainable Living & Environmental Stewardship */}
-              <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-                <div className="lg:col-span-7 space-y-5 flex flex-col justify-center">
-                  <p className="text-sm font-semibold text-teal-800">
-                    Environmental Responsibility
-                  </p>
-                  <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-950">
-                    {SUSTAINABILITY_CSR_DATA.sustainableLiving.heading}
-                  </h2>
-                  {SUSTAINABILITY_CSR_DATA.sustainableLiving.paragraphs.map((p) => (
-                    <p key={p} className="text-base text-slate-600 leading-relaxed">
-                      {p}
+              <FadeInSection>
+                <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+                  <div className="lg:col-span-7 space-y-5 flex flex-col justify-center">
+                    <p className="text-sm font-semibold text-teal-800">
+                      Environmental Responsibility
                     </p>
-                  ))}
-                  <ul className="space-y-2.5 pt-1">
-                    {SUSTAINABILITY_CSR_DATA.sustainableLiving.initiatives.map((item) => (
-                      <li key={item} className="flex items-start gap-2.5 text-sm text-slate-700">
-                        <Check className="w-4 h-4 text-teal-700 mt-0.5 shrink-0" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <p className="text-sm text-slate-600 leading-relaxed pt-2 border-t border-slate-200">
-                    {SUSTAINABILITY_CSR_DATA.sustainableLiving.cdpStatement}
-                  </p>
-                </div>
-
-                <div className="lg:col-span-5 flex flex-col gap-5 min-w-0">
-                  <div className="relative w-full rounded-2xl overflow-hidden border border-slate-200 aspect-[3/2] lg:aspect-auto lg:flex-1 lg:min-h-[260px]">
-                    <SafeImage
-                      src={SUSTAINABILITY_CSR_DATA.sustainableLiving.image}
-                      alt={SUSTAINABILITY_CSR_DATA.sustainableLiving.imageAlt}
-                      className="w-full h-full lg:absolute lg:inset-0 object-cover"
-                      fallbackTitle="Sustainable Living"
-                      fallbackSubtitle="APN Environmental Stewardship"
-                    />
-                  </div>
-                  <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200">
-                    <h3 className="font-display text-base font-bold text-slate-950 mb-1.5">
-                      Carbon Disclosure &amp; Resource Measurement
-                    </h3>
-                    <p className="text-xs text-slate-600 leading-relaxed">
-                      Dedicated sustainability advocates and stewards monitor, measure, and report
-                      progress across our offices and supply ecosystem.
-                    </p>
-                  </div>
-                </div>
-              </section>
-
-              {/* 2. Corporate Social Responsibility */}
-              <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch pt-12 border-t border-slate-200">
-                <div className="lg:col-span-5 w-full min-w-0 relative rounded-2xl overflow-hidden border border-slate-200 aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[320px]">
-                  <SafeImage
-                    src={SUSTAINABILITY_CSR_DATA.csrOverview.image}
-                    alt={SUSTAINABILITY_CSR_DATA.csrOverview.imageAlt}
-                    className="w-full h-full lg:absolute lg:inset-0 object-cover"
-                    fallbackTitle="Corporate Social Responsibility"
-                    fallbackSubtitle="Employees as Agents of Social Change"
-                  />
-                </div>
-                <div className="lg:col-span-7 flex flex-col justify-center space-y-5">
-                  <p className="text-sm font-semibold text-teal-800">Agents of Social Change</p>
-                  <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-950">
-                    {SUSTAINABILITY_CSR_DATA.csrOverview.heading}
-                  </h2>
-                  {SUSTAINABILITY_CSR_DATA.csrOverview.paragraphs.map((p) => (
-                    <p key={p} className="text-base text-slate-600 leading-relaxed">
-                      {p}
-                    </p>
-                  ))}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                    <div className="p-5 rounded-xl bg-slate-50 border border-slate-200">
-                      <h3 className="font-display text-sm font-bold text-slate-950 mb-1">
-                        Employee Donation Matching
-                      </h3>
-                      <p className="text-xs text-slate-600 leading-relaxed">
-                        Partnering with corporate charities and matching employee contributions
-                        toward community impact goals.
-                      </p>
-                    </div>
-                    <div className="p-5 rounded-xl bg-slate-50 border border-slate-200">
-                      <h3 className="font-display text-sm font-bold text-slate-950 mb-1">
-                        Yearly Volunteer Hours
-                      </h3>
-                      <p className="text-xs text-slate-600 leading-relaxed">
-                        Encouraging team members across every office to champion the charitable
-                        causes they care about most.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </section>
-
-              {/* 3. Trenton Soup Kitchen (TASK) */}
-              <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch pt-12 border-t border-slate-200">
-                <div className="lg:col-span-6 flex flex-col justify-center space-y-5">
-                  <p className="text-sm font-semibold text-teal-800">Local Community Outreach</p>
-                  <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-950">
-                    {SUSTAINABILITY_CSR_DATA.trentonSoupKitchen.heading}
-                  </h2>
-                  {SUSTAINABILITY_CSR_DATA.trentonSoupKitchen.paragraphs.map((p) => (
-                    <p key={p} className="text-base text-slate-600 leading-relaxed">
-                      {p}
-                    </p>
-                  ))}
-                  <div className="pt-2">
-                    <a
-                      href={SUSTAINABILITY_CSR_DATA.trentonSoupKitchen.linkUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-800 hover:text-teal-950 underline underline-offset-4"
-                    >
-                      <span>{SUSTAINABILITY_CSR_DATA.trentonSoupKitchen.linkLabel}</span>
-                      <ArrowUpRight className="w-4 h-4" />
-                    </a>
-                  </div>
-                </div>
-
-                <div className="lg:col-span-6 w-full min-w-0 relative rounded-2xl overflow-hidden border border-slate-200 aspect-[16/9] lg:aspect-auto lg:h-full lg:min-h-[300px]">
-                  <SafeImage
-                    src={SUSTAINABILITY_CSR_DATA.trentonSoupKitchen.image}
-                    alt={SUSTAINABILITY_CSR_DATA.trentonSoupKitchen.imageAlt}
-                    className="w-full h-full lg:absolute lg:inset-0 object-cover"
-                    fallbackTitle="Trenton Area Soup Kitchen (TASK)"
-                    fallbackSubtitle="APN Consulting Volunteers"
-                  />
-                </div>
-              </section>
-
-              {/* 4. Our Corporate Charity Partner: Pencils of Promise */}
-              <section className="pt-12 border-t border-slate-200">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-                  <div className="lg:col-span-6 w-full min-w-0 relative rounded-2xl overflow-hidden border border-slate-200 aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[340px]">
-                    <SafeImage
-                      src={SUSTAINABILITY_CSR_DATA.charityPartner.schoolImage}
-                      alt={SUSTAINABILITY_CSR_DATA.charityPartner.schoolImageAlt}
-                      className="w-full h-full lg:absolute lg:inset-0 object-cover"
-                      fallbackTitle="Aflao-Agblekpui Ghana School"
-                      fallbackSubtitle="Serving 266 Students"
-                    />
-                  </div>
-
-                  <div className="lg:col-span-6 flex flex-col justify-center space-y-5">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
-                      <div>
-                        <p className="text-sm font-semibold text-teal-800 mb-1">
-                          Global Education Initiative
-                        </p>
-                        <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-950">
-                          {SUSTAINABILITY_CSR_DATA.charityPartner.heading}
-                        </h2>
-                      </div>
-                      <div className="bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 shrink-0 self-start">
-                        <SafeImage
-                          src={SUSTAINABILITY_CSR_DATA.charityPartner.logo}
-                          alt={SUSTAINABILITY_CSR_DATA.charityPartner.logoAlt}
-                          className="h-10 w-auto object-contain"
-                          fallbackTitle="Pencils of Promise"
-                        />
-                      </div>
-                    </div>
-
-                    {SUSTAINABILITY_CSR_DATA.charityPartner.paragraphs.map((p) => (
+                    <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-950">
+                      {SUSTAINABILITY_CSR_DATA.sustainableLiving.heading}
+                    </h2>
+                    {SUSTAINABILITY_CSR_DATA.sustainableLiving.paragraphs.map((p) => (
                       <p key={p} className="text-base text-slate-600 leading-relaxed">
                         {p}
                       </p>
                     ))}
+                    <ul className="space-y-2.5 pt-1">
+                      {SUSTAINABILITY_CSR_DATA.sustainableLiving.initiatives.map((item) => (
+                        <li key={item} className="flex items-start gap-2.5 text-sm text-slate-700">
+                          <Check className="w-4 h-4 text-teal-700 mt-0.5 shrink-0" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="text-sm text-slate-600 leading-relaxed pt-2 border-t border-slate-200">
+                      {SUSTAINABILITY_CSR_DATA.sustainableLiving.cdpStatement}
+                    </p>
+                  </div>
 
-                    <div className="grid grid-cols-3 gap-4 pt-2 border-t border-slate-200">
-                      <div>
-                        <div className="font-mono text-xl font-bold text-slate-950 tabular-nums">
-                          300+
-                        </div>
-                        <div className="text-xs text-slate-500">Schools Built by PoP</div>
-                      </div>
-                      <div>
-                        <div className="font-mono text-xl font-bold text-slate-950 tabular-nums">
-                          30,000+
-                        </div>
-                        <div className="text-xs text-slate-500">Students Reached</div>
-                      </div>
-                      <div>
-                        <div className="font-mono text-xl font-bold text-teal-800 tabular-nums">
-                          266
-                        </div>
-                        <div className="text-xs text-slate-500">Students in Aflao-Agblekpui</div>
-                      </div>
+                  <div className="lg:col-span-5 flex flex-col gap-5 min-w-0">
+                    <div className="group relative w-full rounded-2xl overflow-hidden border border-slate-200 aspect-[3/2] lg:aspect-auto lg:flex-1 lg:min-h-[260px]">
+                      <SafeImage
+                        src={SUSTAINABILITY_CSR_DATA.sustainableLiving.image}
+                        alt={SUSTAINABILITY_CSR_DATA.sustainableLiving.imageAlt}
+                        className="w-full h-full lg:absolute lg:inset-0 object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                        fallbackTitle="Sustainable Living"
+                        fallbackSubtitle="APN Environmental Stewardship"
+                      />
+                    </div>
+                    <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200">
+                      <h3 className="font-display text-base font-bold text-slate-950 mb-1.5">
+                        Carbon Disclosure &amp; Resource Measurement
+                      </h3>
+                      <p className="text-xs text-slate-600 leading-relaxed">
+                        Dedicated sustainability advocates and stewards monitor, measure, and report
+                        progress across our offices and supply ecosystem.
+                      </p>
                     </div>
                   </div>
-                </div>
-              </section>
+                </section>
+              </FadeInSection>
 
-              {/* 5. Ethical Labor Practices and Worker Wellbeing */}
-              <section className="pt-12 border-t border-slate-200">
-                <div className="p-8 sm:p-10 rounded-2xl bg-slate-950 text-white space-y-6">
-                  <div className="w-full space-y-4">
-                    <p className="text-sm font-semibold text-teal-300">
-                      Human Rights &amp; Supply Chain Governance
-                    </p>
-                    <h2 className="font-display text-2xl sm:text-3xl font-bold">
-                      {SUSTAINABILITY_CSR_DATA.ethicalLabor.heading}
+              {/* 2. Corporate Social Responsibility */}
+              <FadeInSection>
+                <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch pt-12 border-t border-slate-200">
+                  <div className="group lg:col-span-5 w-full min-w-0 relative rounded-2xl overflow-hidden border border-slate-200 aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[320px]">
+                    <SafeImage
+                      src={SUSTAINABILITY_CSR_DATA.csrOverview.image}
+                      alt={SUSTAINABILITY_CSR_DATA.csrOverview.imageAlt}
+                      className="w-full h-full lg:absolute lg:inset-0 object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                      fallbackTitle="Corporate Social Responsibility"
+                      fallbackSubtitle="Employees as Agents of Social Change"
+                    />
+                  </div>
+                  <div className="lg:col-span-7 flex flex-col justify-center space-y-5">
+                    <p className="text-sm font-semibold text-teal-800">Agents of Social Change</p>
+                    <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-950">
+                      {SUSTAINABILITY_CSR_DATA.csrOverview.heading}
                     </h2>
-                    {SUSTAINABILITY_CSR_DATA.ethicalLabor.paragraphs.map((p) => (
-                      <p key={p} className="text-sm sm:text-base text-slate-300 leading-relaxed">
+                    {SUSTAINABILITY_CSR_DATA.csrOverview.paragraphs.map((p) => (
+                      <p key={p} className="text-base text-slate-600 leading-relaxed">
                         {p}
                       </p>
                     ))}
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-4 border-t border-slate-800">
-                    {SUSTAINABILITY_CSR_DATA.ethicalLabor.standards.map((std) => (
-                      <div
-                        key={std}
-                        className="p-4 rounded-xl bg-slate-900 border border-slate-800 flex items-start gap-2.5 text-xs font-medium text-slate-200"
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                      <motion.div
+                        whileHover={{ y: -3 }}
+                        transition={{ duration: 0.25, ease: ENTERPRISE_EASE }}
+                        className="p-5 rounded-xl bg-slate-50 border border-slate-200 hover:border-teal-700/40 hover:shadow-md hover:shadow-slate-900/5 transition-[box-shadow,border-color] duration-300"
                       >
-                        <ShieldCheck className="w-4 h-4 text-teal-400 mt-0.5 shrink-0" />
-                        <span>{std}</span>
-                      </div>
+                        <h3 className="font-display text-sm font-bold text-slate-950 mb-1">
+                          Employee Donation Matching
+                        </h3>
+                        <p className="text-xs text-slate-600 leading-relaxed">
+                          Partnering with corporate charities and matching employee contributions
+                          toward community impact goals.
+                        </p>
+                      </motion.div>
+                      <motion.div
+                        whileHover={{ y: -3 }}
+                        transition={{ duration: 0.25, ease: ENTERPRISE_EASE }}
+                        className="p-5 rounded-xl bg-slate-50 border border-slate-200 hover:border-teal-700/40 hover:shadow-md hover:shadow-slate-900/5 transition-[box-shadow,border-color] duration-300"
+                      >
+                        <h3 className="font-display text-sm font-bold text-slate-950 mb-1">
+                          Yearly Volunteer Hours
+                        </h3>
+                        <p className="text-xs text-slate-600 leading-relaxed">
+                          Encouraging team members across every office to champion the charitable
+                          causes they care about most.
+                        </p>
+                      </motion.div>
+                    </div>
+                  </div>
+                </section>
+              </FadeInSection>
+
+              {/* 3. Trenton Soup Kitchen (TASK) */}
+              <FadeInSection>
+                <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch pt-12 border-t border-slate-200">
+                  <div className="lg:col-span-6 flex flex-col justify-center space-y-5">
+                    <p className="text-sm font-semibold text-teal-800">Local Community Outreach</p>
+                    <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-950">
+                      {SUSTAINABILITY_CSR_DATA.trentonSoupKitchen.heading}
+                    </h2>
+                    {SUSTAINABILITY_CSR_DATA.trentonSoupKitchen.paragraphs.map((p) => (
+                      <p key={p} className="text-base text-slate-600 leading-relaxed">
+                        {p}
+                      </p>
                     ))}
+                    <div className="pt-2">
+                      <a
+                        href={SUSTAINABILITY_CSR_DATA.trentonSoupKitchen.linkUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group inline-flex items-center gap-1.5 text-sm font-semibold text-teal-800 hover:text-teal-950 underline underline-offset-4"
+                      >
+                        <span>{SUSTAINABILITY_CSR_DATA.trentonSoupKitchen.linkLabel}</span>
+                        <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
+                      </a>
+                    </div>
                   </div>
 
-                  <div className="pt-4 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div>
-                      <div className="font-display text-lg font-bold">
-                        Have a Project? Let&apos;s Start Today.
-                      </div>
-                      <p className="text-xs text-slate-400">
-                        Connect with our team to discuss responsible IT delivery and CSR
-                        partnerships.
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => onNavigate('contact')}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-teal-600 hover:bg-teal-500 rounded-lg transition-colors whitespace-nowrap shrink-0 self-start sm:self-auto"
-                    >
-                      <span>Contact Us</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </button>
+                  <div className="group lg:col-span-6 w-full min-w-0 relative rounded-2xl overflow-hidden border border-slate-200 aspect-[16/9] lg:aspect-auto lg:h-full lg:min-h-[300px]">
+                    <SafeImage
+                      src={SUSTAINABILITY_CSR_DATA.trentonSoupKitchen.image}
+                      alt={SUSTAINABILITY_CSR_DATA.trentonSoupKitchen.imageAlt}
+                      className="w-full h-full lg:absolute lg:inset-0 object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                      fallbackTitle="Trenton Area Soup Kitchen (TASK)"
+                      fallbackSubtitle="APN Consulting Volunteers"
+                    />
                   </div>
-                </div>
-              </section>
+                </section>
+              </FadeInSection>
+
+              {/* 4. Our Corporate Charity Partner: Pencils of Promise */}
+              <FadeInSection>
+                <section className="pt-12 border-t border-slate-200">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+                    <div className="group lg:col-span-6 w-full min-w-0 relative rounded-2xl overflow-hidden border border-slate-200 aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[340px]">
+                      <SafeImage
+                        src={SUSTAINABILITY_CSR_DATA.charityPartner.schoolImage}
+                        alt={SUSTAINABILITY_CSR_DATA.charityPartner.schoolImageAlt}
+                        className="w-full h-full lg:absolute lg:inset-0 object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                        fallbackTitle="Aflao-Agblekpui Ghana School"
+                        fallbackSubtitle="Serving 266 Students"
+                      />
+                    </div>
+
+                    <div className="lg:col-span-6 flex flex-col justify-center space-y-5">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
+                        <div>
+                          <p className="text-sm font-semibold text-teal-800 mb-1">
+                            Global Education Initiative
+                          </p>
+                          <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-950">
+                            {SUSTAINABILITY_CSR_DATA.charityPartner.heading}
+                          </h2>
+                        </div>
+                        <div className="bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 shrink-0 self-start">
+                          <SafeImage
+                            src={SUSTAINABILITY_CSR_DATA.charityPartner.logo}
+                            alt={SUSTAINABILITY_CSR_DATA.charityPartner.logoAlt}
+                            className="h-10 w-auto object-contain"
+                            fallbackTitle="Pencils of Promise"
+                          />
+                        </div>
+                      </div>
+
+                      {SUSTAINABILITY_CSR_DATA.charityPartner.paragraphs.map((p) => (
+                        <p key={p} className="text-base text-slate-600 leading-relaxed">
+                          {p}
+                        </p>
+                      ))}
+
+                      <div className="grid grid-cols-3 gap-4 pt-2 border-t border-slate-200">
+                        <div>
+                          <div className="font-mono text-xl font-bold text-slate-950 tabular-nums">
+                            300+
+                          </div>
+                          <div className="text-xs text-slate-500">Schools Built by PoP</div>
+                        </div>
+                        <div>
+                          <div className="font-mono text-xl font-bold text-slate-950 tabular-nums">
+                            30,000+
+                          </div>
+                          <div className="text-xs text-slate-500">Students Reached</div>
+                        </div>
+                        <div>
+                          <div className="font-mono text-xl font-bold text-teal-800 tabular-nums">
+                            266
+                          </div>
+                          <div className="text-xs text-slate-500">Students in Aflao-Agblekpui</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+              </FadeInSection>
+
+              {/* 5. Ethical Labor Practices and Worker Wellbeing */}
+              <FadeInSection>
+                <section className="pt-12 border-t border-slate-200">
+                  <div className="p-8 sm:p-10 rounded-2xl bg-slate-950 text-white space-y-6">
+                    <div className="w-full space-y-4">
+                      <p className="text-sm font-semibold text-teal-300">
+                        Human Rights &amp; Supply Chain Governance
+                      </p>
+                      <h2 className="font-display text-2xl sm:text-3xl font-bold">
+                        {SUSTAINABILITY_CSR_DATA.ethicalLabor.heading}
+                      </h2>
+                      {SUSTAINABILITY_CSR_DATA.ethicalLabor.paragraphs.map((p) => (
+                        <p key={p} className="text-sm sm:text-base text-slate-300 leading-relaxed">
+                          {p}
+                        </p>
+                      ))}
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-4 border-t border-slate-800">
+                      {SUSTAINABILITY_CSR_DATA.ethicalLabor.standards.map((std) => (
+                        <motion.div
+                          key={std}
+                          whileHover={{ y: -3 }}
+                          transition={{ duration: 0.25, ease: ENTERPRISE_EASE }}
+                          className="p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-teal-700/60 transition-[border-color] duration-300 flex items-start gap-2.5 text-xs font-medium text-slate-200"
+                        >
+                          <ShieldCheck className="w-4 h-4 text-teal-400 mt-0.5 shrink-0" />
+                          <span>{std}</span>
+                        </motion.div>
+                      ))}
+                    </div>
+
+                    <div className="pt-4 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div>
+                        <div className="font-display text-lg font-bold">
+                          Have a Project? Let&apos;s Start Today.
+                        </div>
+                        <p className="text-xs text-slate-400">
+                          Connect with our team to discuss responsible IT delivery and CSR
+                          partnerships.
+                        </p>
+                      </div>
+                      <motion.button
+                        type="button"
+                        whileHover={{ scale: 1.02 }}
+                        whileTap={{ scale: 0.98 }}
+                        transition={{ duration: 0.18, ease: ENTERPRISE_EASE }}
+                        onClick={() => onNavigate('contact')}
+                        className="group inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-teal-600 hover:bg-teal-500 rounded-lg transition-colors whitespace-nowrap shrink-0 self-start sm:self-auto"
+                      >
+                        <span>Contact Us</span>
+                        <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
+                      </motion.button>
+                    </div>
+                  </div>
+                </section>
+              </FadeInSection>
             </div>
           )}
         </div>
@@ -675,13 +717,18 @@ export const SubPages: React.FC<SubPagesProps> = ({
     return (
       <div className="bg-white">
         <div className="bg-slate-950 text-white py-14 lg:py-20 border-b border-slate-800">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: ENTERPRISE_EASE }}
+            className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+          >
             <button
               type="button"
               onClick={() => onNavigate('home')}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-teal-300 hover:text-white mb-6"
+              className="group inline-flex items-center gap-1.5 text-sm font-medium text-teal-300 hover:text-white mb-6 transition-colors"
             >
-              <ArrowLeft className="w-4 h-4" />
+              <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform duration-200" />
               <span>Back to Home</span>
             </button>
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
@@ -698,25 +745,28 @@ export const SubPages: React.FC<SubPagesProps> = ({
                 </p>
               </div>
               <div className="flex flex-wrap gap-3">
-                <button
+                <motion.button
                   type="button"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  transition={{ duration: 0.18, ease: ENTERPRISE_EASE }}
                   onClick={() => onOpenConsultation(`ServiceNow — ${activeData.title}`)}
                   className="px-5 py-3 text-sm font-semibold text-white bg-teal-600 hover:bg-teal-500 rounded-lg transition-colors whitespace-nowrap shrink-0"
                 >
                   {activeData.ctaLabel}
-                </button>
+                </motion.button>
                 <a
                   href={COMPANY_CONTACT.nowEdgeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-5 py-3 text-sm font-semibold text-white border border-slate-700 hover:bg-slate-900 rounded-lg transition-colors whitespace-nowrap shrink-0"
+                  className="group inline-flex items-center gap-1.5 px-5 py-3 text-sm font-semibold text-white border border-slate-700 hover:bg-slate-900 rounded-lg transition-colors whitespace-nowrap shrink-0"
                 >
                   <span>MyNowEdge.com</span>
-                  <ArrowUpRight className="w-4 h-4" />
+                  <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
                 </a>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
@@ -757,58 +807,64 @@ export const SubPages: React.FC<SubPagesProps> = ({
                     ? 'Core Implementation Capabilities'
                     : 'Three Ways APN Helps You Move Forward'}
                 </h3>
-                <div className="grid grid-cols-1 gap-4">
+                <StaggerContainer className="grid grid-cols-1 gap-4">
                   {activeData.pillars.map((pillar, idx) => (
-                    <div
-                      key={pillar.title}
-                      className="p-6 rounded-2xl bg-slate-50 border border-slate-200"
-                    >
-                      <div className="font-mono text-xs font-semibold text-teal-800 mb-2 tabular-nums">
-                        0{idx + 1}. {activeData.title}
-                      </div>
-                      <h4 className="font-display text-lg font-bold text-slate-950 mb-1.5">
-                        {pillar.title}
-                      </h4>
-                      <p className="text-sm text-slate-600 leading-relaxed">{pillar.detail}</p>
-                    </div>
+                    <StaggerItem key={pillar.title}>
+                      <motion.div
+                        whileHover={{ y: -3 }}
+                        transition={{ duration: 0.25, ease: ENTERPRISE_EASE }}
+                        className="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-teal-700/40 hover:shadow-md hover:shadow-slate-900/5 transition-[box-shadow,border-color] duration-300"
+                      >
+                        <div className="font-mono text-xs font-semibold text-teal-800 mb-2 tabular-nums">
+                          0{idx + 1}. {activeData.title}
+                        </div>
+                        <h4 className="font-display text-lg font-bold text-slate-950 mb-1.5">
+                          {pillar.title}
+                        </h4>
+                        <p className="text-sm text-slate-600 leading-relaxed">{pillar.detail}</p>
+                      </motion.div>
+                    </StaggerItem>
                   ))}
-                </div>
+                </StaggerContainer>
               </div>
 
               {/* Core Solution Conversations (Solutions & Expertise) */}
               {activeData.modules && (
-                <div className="space-y-5 pt-2 border-t border-slate-200">
+                <FadeInSection className="space-y-5 pt-2 border-t border-slate-200">
                   <h3 className="font-display text-xl font-bold text-slate-950 pt-4">
                     Core Solution Conversations
                   </h3>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
                     {activeData.modules.map((mod) => (
-                      <div
-                        key={mod.title}
-                        className="p-6 rounded-2xl bg-white border border-slate-200 flex flex-col justify-between"
-                      >
-                        <div>
-                          <h4 className="font-display text-lg font-bold text-slate-950 mb-2">
-                            {mod.title}
-                          </h4>
-                          <p className="text-sm text-slate-600 mb-4 leading-relaxed">
-                            {mod.summary}
-                          </p>
-                        </div>
-                        <ul className="space-y-2 pt-3 border-t border-slate-100">
-                          {mod.capabilities.map((cap) => (
-                            <li
-                              key={cap}
-                              className="flex items-start gap-2 text-xs text-slate-700"
-                            >
-                              <Check className="w-3.5 h-3.5 text-teal-700 mt-0.5 shrink-0" />
-                              <span>{cap}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
+                      <StaggerItem key={mod.title} className="flex">
+                        <motion.div
+                          whileHover={{ y: -4 }}
+                          transition={{ duration: 0.25, ease: ENTERPRISE_EASE }}
+                          className="w-full p-6 rounded-2xl bg-white border border-slate-200 hover:border-teal-700/40 hover:shadow-lg hover:shadow-slate-900/5 transition-[box-shadow,border-color] duration-300 flex flex-col justify-between"
+                        >
+                          <div>
+                            <h4 className="font-display text-lg font-bold text-slate-950 mb-2">
+                              {mod.title}
+                            </h4>
+                            <p className="text-sm text-slate-600 mb-4 leading-relaxed">
+                              {mod.summary}
+                            </p>
+                          </div>
+                          <ul className="space-y-2 pt-3 border-t border-slate-100">
+                            {mod.capabilities.map((cap) => (
+                              <li
+                                key={cap}
+                                className="flex items-start gap-2 text-xs text-slate-700"
+                              >
+                                <Check className="w-3.5 h-3.5 text-teal-700 mt-0.5 shrink-0" />
+                                <span>{cap}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </motion.div>
+                      </StaggerItem>
                     ))}
-                  </div>
+                  </StaggerContainer>
                   {activeData.additionalCoverage && (
                     <div className="p-5 rounded-xl bg-teal-50/70 border border-teal-200 text-sm text-slate-700 leading-relaxed">
                       <strong className="font-semibold text-slate-950">
@@ -817,12 +873,12 @@ export const SubPages: React.FC<SubPagesProps> = ({
                       {activeData.additionalCoverage}
                     </div>
                   )}
-                </div>
+                </FadeInSection>
               )}
 
               {/* Industries & Use Cases */}
               {activeData.industries && (
-                <div className="space-y-5 pt-2 border-t border-slate-200">
+                <FadeInSection className="space-y-5 pt-2 border-t border-slate-200">
                   <div className="pt-4">
                     <p className="text-xs font-semibold text-teal-800 mb-1">
                       Technology Decisions Should Reflect Industry Realities
@@ -831,48 +887,54 @@ export const SubPages: React.FC<SubPagesProps> = ({
                       Industries &amp; Use Cases
                     </h3>
                   </div>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
                     {activeData.industries.map((ind) => (
-                      <div
-                        key={ind.name}
-                        className="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between"
-                      >
-                        <div>
-                          <h4 className="font-display text-base font-bold text-slate-950 mb-2">
-                            {ind.name}
-                          </h4>
-                          <p className="text-xs text-slate-600 leading-relaxed mb-3">
-                            {ind.focus}
-                          </p>
-                        </div>
-                        <div className="text-xs font-semibold text-teal-800 pt-3 border-t border-slate-200/80">
-                          {ind.paths}
-                        </div>
-                      </div>
+                      <StaggerItem key={ind.name} className="flex">
+                        <motion.div
+                          whileHover={{ y: -4 }}
+                          transition={{ duration: 0.25, ease: ENTERPRISE_EASE }}
+                          className="w-full p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-teal-700/40 hover:shadow-lg hover:shadow-slate-900/5 transition-[box-shadow,border-color] duration-300 flex flex-col justify-between"
+                        >
+                          <div>
+                            <h4 className="font-display text-base font-bold text-slate-950 mb-2">
+                              {ind.name}
+                            </h4>
+                            <p className="text-xs text-slate-600 leading-relaxed mb-3">
+                              {ind.focus}
+                            </p>
+                          </div>
+                          <div className="text-xs font-semibold text-teal-800 pt-3 border-t border-slate-200/80">
+                            {ind.paths}
+                          </div>
+                        </motion.div>
+                      </StaggerItem>
                     ))}
-                  </div>
-                </div>
+                  </StaggerContainer>
+                </FadeInSection>
               )}
 
               {/* Roles We Can Help You Staff & Academy */}
               {activeData.talentRoles && (
-                <div className="space-y-5 pt-2 border-t border-slate-200">
+                <FadeInSection className="space-y-5 pt-2 border-t border-slate-200">
                   <h3 className="font-display text-xl font-bold text-slate-950 pt-4">
                     Roles We Can Help You Staff
                   </h3>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
                     {activeData.talentRoles.map((group) => (
-                      <div
-                        key={group.category}
-                        className="p-5 rounded-2xl bg-slate-50 border border-slate-200"
-                      >
-                        <h4 className="font-display text-base font-bold text-slate-950 mb-2">
-                          {group.category}
-                        </h4>
-                        <p className="text-sm text-slate-600 leading-relaxed">{group.roles}</p>
-                      </div>
+                      <StaggerItem key={group.category} className="flex">
+                        <motion.div
+                          whileHover={{ y: -4 }}
+                          transition={{ duration: 0.25, ease: ENTERPRISE_EASE }}
+                          className="w-full p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-teal-700/40 hover:shadow-md hover:shadow-slate-900/5 transition-[box-shadow,border-color] duration-300"
+                        >
+                          <h4 className="font-display text-base font-bold text-slate-950 mb-2">
+                            {group.category}
+                          </h4>
+                          <p className="text-sm text-slate-600 leading-relaxed">{group.roles}</p>
+                        </motion.div>
+                      </StaggerItem>
                     ))}
-                  </div>
+                  </StaggerContainer>
                   {activeData.academyNote && (
                     <div className="p-6 rounded-2xl bg-slate-950 text-white">
                       <h4 className="font-display text-lg font-bold mb-2">
@@ -883,29 +945,32 @@ export const SubPages: React.FC<SubPagesProps> = ({
                       </p>
                     </div>
                   )}
-                </div>
+                </FadeInSection>
               )}
 
               {/* Ongoing Support Options (Managed Services & Optimization) */}
               {activeData.supportOptions && (
-                <div className="space-y-5 pt-2 border-t border-slate-200">
+                <FadeInSection className="space-y-5 pt-2 border-t border-slate-200">
                   <h3 className="font-display text-xl font-bold text-slate-950 pt-4">
                     Ongoing Support Options
                   </h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
                     {activeData.supportOptions.map((opt) => (
-                      <div
-                        key={opt.title}
-                        className="p-5 rounded-2xl bg-white border border-slate-200"
-                      >
-                        <h4 className="font-display text-base font-bold text-slate-950 mb-1.5">
-                          {opt.title}
-                        </h4>
-                        <p className="text-sm text-slate-600 leading-relaxed">{opt.detail}</p>
-                      </div>
+                      <StaggerItem key={opt.title} className="flex">
+                        <motion.div
+                          whileHover={{ y: -4 }}
+                          transition={{ duration: 0.25, ease: ENTERPRISE_EASE }}
+                          className="w-full p-5 rounded-2xl bg-white border border-slate-200 hover:border-teal-700/40 hover:shadow-md hover:shadow-slate-900/5 transition-[box-shadow,border-color] duration-300"
+                        >
+                          <h4 className="font-display text-base font-bold text-slate-950 mb-1.5">
+                            {opt.title}
+                          </h4>
+                          <p className="text-sm text-slate-600 leading-relaxed">{opt.detail}</p>
+                        </motion.div>
+                      </StaggerItem>
                     ))}
-                  </div>
-                </div>
+                  </StaggerContainer>
+                </FadeInSection>
               )}
 
               {/* What We Support / Engagement Ways */}
@@ -1001,7 +1066,7 @@ export const SubPages: React.FC<SubPagesProps> = ({
 
               {/* Why Choose APN for ServiceNow Consulting */}
               {activeData.whyChooseItems && (
-                <div className="p-6 sm:p-8 rounded-2xl bg-slate-950 text-white">
+                <FadeInSection className="p-6 sm:p-8 rounded-2xl bg-slate-950 text-white">
                   <h3 className="font-display text-xl font-bold mb-4">
                     Why Choose APN for ServiceNow Consulting?
                   </h3>
@@ -1013,15 +1078,18 @@ export const SubPages: React.FC<SubPagesProps> = ({
                       </div>
                     ))}
                   </div>
-                  <button
+                  <motion.button
                     type="button"
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    transition={{ duration: 0.18, ease: ENTERPRISE_EASE }}
                     onClick={() => onOpenConsultation(`ServiceNow — ${activeData.title}`)}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-teal-600 hover:bg-teal-500 rounded-lg transition-colors"
+                    className="group inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-teal-600 hover:bg-teal-500 rounded-lg transition-colors"
                   >
                     <span>{activeData.ctaLabel}</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-                </div>
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
+                  </motion.button>
+                </FadeInSection>
               )}
             </div>
           </div>
@@ -1035,13 +1103,18 @@ export const SubPages: React.FC<SubPagesProps> = ({
     return (
       <div className="bg-white">
         <div className="bg-slate-950 text-white py-14 lg:py-20 border-b border-slate-800">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: ENTERPRISE_EASE }}
+            className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+          >
             <button
               type="button"
               onClick={() => onNavigate('home')}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-teal-300 hover:text-white mb-6"
+              className="group inline-flex items-center gap-1.5 text-sm font-medium text-teal-300 hover:text-white mb-6 transition-colors"
             >
-              <ArrowLeft className="w-4 h-4" />
+              <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform duration-200" />
               <span>Back to Home</span>
             </button>
             <p className="text-sm font-semibold text-teal-300 mb-2">
@@ -1056,15 +1129,18 @@ export const SubPages: React.FC<SubPagesProps> = ({
             <p className="text-sm sm:text-base text-slate-400 max-w-3xl mb-8 leading-relaxed">
               {STAFFING_PAGE_DATA.heroSubnote}
             </p>
-            <button
+            <motion.button
               type="button"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              transition={{ duration: 0.18, ease: ENTERPRISE_EASE }}
               onClick={() => onOpenConsultation('Staffing Services Inquiry')}
-              className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-teal-600 hover:bg-teal-500 rounded-lg transition-colors"
+              className="group inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-teal-600 hover:bg-teal-500 rounded-lg transition-colors"
             >
               <span>{STAFFING_PAGE_DATA.ctaLabel}</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          </div>
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
+            </motion.button>
+          </motion.div>
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 space-y-20">
@@ -1082,76 +1158,82 @@ export const SubPages: React.FC<SubPagesProps> = ({
                 obstacles between business priorities and the people needed to execute them.
               </p>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
               {STAFFING_PAGE_DATA.challenges.map((item, idx) => (
-                <div
-                  key={item.title}
-                  className="p-6 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="font-mono text-xs font-semibold text-teal-800 mb-2 tabular-nums">
-                      0{idx + 1}
+                <StaggerItem key={item.title} className="flex">
+                  <motion.div
+                    whileHover={{ y: -4 }}
+                    transition={{ duration: 0.25, ease: ENTERPRISE_EASE }}
+                    className="w-full p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-teal-700/40 hover:shadow-lg hover:shadow-slate-900/5 transition-[box-shadow,border-color] duration-300 flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="font-mono text-xs font-semibold text-teal-800 mb-2 tabular-nums">
+                        0{idx + 1}
+                      </div>
+                      <h3 className="font-display text-lg font-bold text-slate-950 mb-2">
+                        {item.title}
+                      </h3>
+                      <p className="text-sm text-slate-600 leading-relaxed mb-4">{item.challenge}</p>
                     </div>
-                    <h3 className="font-display text-lg font-bold text-slate-950 mb-2">
-                      {item.title}
-                    </h3>
-                    <p className="text-sm text-slate-600 leading-relaxed mb-4">{item.challenge}</p>
-                  </div>
-                  <div className="pt-4 border-t border-slate-200/80 text-xs text-slate-700 leading-relaxed">
-                    <strong className="font-semibold text-teal-900">Our approach: </strong>
-                    {item.approach}
-                  </div>
-                </div>
+                    <div className="pt-4 border-t border-slate-200/80 text-xs text-slate-700 leading-relaxed">
+                      <strong className="font-semibold text-teal-900">Our approach: </strong>
+                      {item.approach}
+                    </div>
+                  </motion.div>
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerContainer>
           </section>
 
           {/* Flexible Talent Solutions */}
           <section className="pt-12 border-t border-slate-200">
-            <div className="max-w-3xl mb-10">
+            <FadeInSection className="max-w-3xl mb-10">
               <p className="text-sm font-semibold text-teal-800 mb-2">
                 Flexible Talent Solutions for Every Stage of Growth
               </p>
               <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-950 mb-3">
                 Align Talent Decisions With Operational &amp; Strategic Priorities
               </h2>
-            </div>
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            </FadeInSection>
+            <StaggerContainer className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
               {STAFFING_PAGE_DATA.models.map((model) => (
-                <div
-                  key={model.title}
-                  className="p-7 rounded-2xl bg-white border border-slate-200 flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="text-xs font-semibold text-teal-800 mb-1">
-                      {model.tagline}
+                <StaggerItem key={model.title} className="flex">
+                  <motion.div
+                    whileHover={{ y: -4 }}
+                    transition={{ duration: 0.25, ease: ENTERPRISE_EASE }}
+                    className="w-full p-7 rounded-2xl bg-white border border-slate-200 hover:border-teal-700/40 hover:shadow-lg hover:shadow-slate-900/5 transition-[box-shadow,border-color] duration-300 flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="text-xs font-semibold text-teal-800 mb-1">
+                        {model.tagline}
+                      </div>
+                      <h3 className="font-display text-2xl font-bold text-slate-950 mb-3">
+                        {model.title}
+                      </h3>
+                      <p className="text-sm text-slate-600 leading-relaxed mb-5">{model.summary}</p>
+                      <h4 className="text-xs font-bold text-slate-900 mb-2.5">Business Benefits</h4>
+                      <ul className="space-y-2 mb-6">
+                        {model.benefits.map((b) => (
+                          <li key={b} className="flex items-start gap-2 text-xs text-slate-700">
+                            <Check className="w-3.5 h-3.5 text-teal-700 mt-0.5 shrink-0" />
+                            <span>{b}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
-                    <h3 className="font-display text-2xl font-bold text-slate-950 mb-3">
-                      {model.title}
-                    </h3>
-                    <p className="text-sm text-slate-600 leading-relaxed mb-5">{model.summary}</p>
-                    <h4 className="text-xs font-bold text-slate-900 mb-2.5">Business Benefits</h4>
-                    <ul className="space-y-2 mb-6">
-                      {model.benefits.map((b) => (
-                        <li key={b} className="flex items-start gap-2 text-xs text-slate-700">
-                          <Check className="w-3.5 h-3.5 text-teal-700 mt-0.5 shrink-0" />
-                          <span>{b}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div className="pt-4 border-t border-slate-100 text-xs text-slate-600 leading-relaxed">
-                    <strong className="font-semibold text-slate-900">Best suited for: </strong>
-                    {model.bestSuitedFor}
-                  </div>
-                </div>
+                    <div className="pt-4 border-t border-slate-100 text-xs text-slate-600 leading-relaxed">
+                      <strong className="font-semibold text-slate-900">Best suited for: </strong>
+                      {model.bestSuitedFor}
+                    </div>
+                  </motion.div>
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerContainer>
           </section>
 
           {/* Technology Disciplines */}
           <section className="pt-12 border-t border-slate-200">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <FadeInSection className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
               <div className="max-w-2xl">
                 <p className="text-sm font-semibold text-teal-800 mb-2">
                   Deep Expertise Where Talent Is Hardest to Find
@@ -1160,110 +1242,129 @@ export const SubPages: React.FC<SubPagesProps> = ({
                   Specialized Recruiting Across High-Demand Disciplines
                 </h2>
               </div>
-              <button
+              <motion.button
                 type="button"
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                transition={{ duration: 0.18, ease: ENTERPRISE_EASE }}
                 onClick={() => onOpenConsultation('Staffing Discipline Inquiry')}
-                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition-colors whitespace-nowrap shrink-0 self-start md:self-auto"
+                className="group inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition-colors whitespace-nowrap shrink-0 self-start md:self-auto"
               >
                 <span>Tell Us What Skills You&apos;re Looking For</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
+              </motion.button>
+            </FadeInSection>
+            <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
               {STAFFING_PAGE_DATA.disciplines.map((disc) => (
-                <div
-                  key={disc.title}
-                  className="p-6 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="text-xs font-semibold text-teal-800 mb-1">{disc.subtitle}</div>
-                    <h3 className="font-display text-lg font-bold text-slate-950 mb-2">
-                      {disc.title}
-                    </h3>
-                    <p className="text-sm text-slate-600 leading-relaxed">{disc.description}</p>
-                  </div>
-                  {disc.linkToServiceNow && (
-                    <button
-                      type="button"
-                      onClick={() => onNavigate('services-servicenow', 'talent-academy')}
-                      className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-teal-800 hover:text-teal-950 self-start"
-                    >
-                      <span>Explore ServiceNow Talent &amp; Academy</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
-                  )}
-                </div>
+                <StaggerItem key={disc.title} className="flex">
+                  <motion.div
+                    whileHover={{ y: -4 }}
+                    transition={{ duration: 0.25, ease: ENTERPRISE_EASE }}
+                    className="w-full p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-teal-700/40 hover:shadow-lg hover:shadow-slate-900/5 transition-[box-shadow,border-color] duration-300 flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="text-xs font-semibold text-teal-800 mb-1">{disc.subtitle}</div>
+                      <h3 className="font-display text-lg font-bold text-slate-950 mb-2">
+                        {disc.title}
+                      </h3>
+                      <p className="text-sm text-slate-600 leading-relaxed">{disc.description}</p>
+                    </div>
+                    {disc.linkToServiceNow && (
+                      <button
+                        type="button"
+                        onClick={() => onNavigate('services-servicenow', 'talent-academy')}
+                        className="group mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-teal-800 hover:text-teal-950 self-start"
+                      >
+                        <span>Explore ServiceNow Talent &amp; Academy</span>
+                        <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-200" />
+                      </button>
+                    )}
+                  </motion.div>
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerContainer>
           </section>
 
           {/* What Makes APN Different */}
           <section className="pt-12 border-t border-slate-200">
-            <div className="max-w-3xl mb-10">
+            <FadeInSection className="max-w-3xl mb-10">
               <p className="text-sm font-semibold text-teal-800 mb-2">What Makes APN Different?</p>
               <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-950">
                 Recruiting Depth. Specialized Expertise. Enterprise Accountability.
               </h2>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            </FadeInSection>
+            <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
               {STAFFING_PAGE_DATA.differentiators.map((diff) => (
-                <div key={diff.title} className="p-6 rounded-2xl bg-white border border-slate-200">
-                  <h3 className="font-display text-lg font-bold text-slate-950 mb-1">
-                    {diff.title}
-                  </h3>
-                  <p className="text-xs font-semibold text-teal-800 mb-2.5">{diff.subtitle}</p>
-                  <p className="text-sm text-slate-600 leading-relaxed">{diff.body}</p>
-                </div>
+                <StaggerItem key={diff.title} className="flex">
+                  <motion.div
+                    whileHover={{ y: -4 }}
+                    transition={{ duration: 0.25, ease: ENTERPRISE_EASE }}
+                    className="w-full p-6 rounded-2xl bg-white border border-slate-200 hover:border-teal-700/40 hover:shadow-lg hover:shadow-slate-900/5 transition-[box-shadow,border-color] duration-300"
+                  >
+                    <h3 className="font-display text-lg font-bold text-slate-950 mb-1">
+                      {diff.title}
+                    </h3>
+                    <p className="text-xs font-semibold text-teal-800 mb-2.5">{diff.subtitle}</p>
+                    <p className="text-sm text-slate-600 leading-relaxed">{diff.body}</p>
+                  </motion.div>
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerContainer>
           </section>
 
           {/* Experience & Outcomes */}
-          <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-12 border-t border-slate-200">
-            <div className="lg:col-span-6 p-7 rounded-2xl bg-slate-950 text-white">
-              <h2 className="font-display text-xl font-bold mb-4">Our Experience at a Glance</h2>
-              <ul className="space-y-3">
-                {STAFFING_PAGE_DATA.experienceGlance.map((item) => (
-                  <li key={item} className="flex items-start gap-2.5 text-sm text-slate-200">
-                    <CheckCircle2 className="w-4 h-4 text-teal-400 mt-0.5 shrink-0" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="lg:col-span-6 p-7 rounded-2xl bg-slate-50 border border-slate-200">
-              <h2 className="font-display text-xl font-bold text-slate-950 mb-4">
-                The Outcomes We Work Toward
-              </h2>
-              <ul className="space-y-3">
-                {STAFFING_PAGE_DATA.outcomes.map((item) => (
-                  <li key={item} className="flex items-start gap-2.5 text-sm text-slate-700">
-                    <Check className="w-4 h-4 text-teal-700 mt-0.5 shrink-0" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
+          <FadeInSection>
+            <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-12 border-t border-slate-200">
+              <div className="lg:col-span-6 p-7 rounded-2xl bg-slate-950 text-white">
+                <h2 className="font-display text-xl font-bold mb-4">Our Experience at a Glance</h2>
+                <ul className="space-y-3">
+                  {STAFFING_PAGE_DATA.experienceGlance.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5 text-sm text-slate-200">
+                      <CheckCircle2 className="w-4 h-4 text-teal-400 mt-0.5 shrink-0" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="lg:col-span-6 p-7 rounded-2xl bg-slate-50 border border-slate-200">
+                <h2 className="font-display text-xl font-bold text-slate-950 mb-4">
+                  The Outcomes We Work Toward
+                </h2>
+                <ul className="space-y-3">
+                  {STAFFING_PAGE_DATA.outcomes.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5 text-sm text-slate-700">
+                      <Check className="w-4 h-4 text-teal-700 mt-0.5 shrink-0" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </section>
+          </FadeInSection>
 
           {/* Stakeholder Value */}
           <section className="pt-12 border-t border-slate-200">
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-950 mb-8">
-              The Right Staffing Partner for the People Making Hiring Decisions
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <FadeInSection>
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-950 mb-8">
+                The Right Staffing Partner for the People Making Hiring Decisions
+              </h2>
+            </FadeInSection>
+            <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-stretch">
               {STAFFING_PAGE_DATA.stakeholders.map((st) => (
-                <div
-                  key={st.audience}
-                  className="p-5 rounded-2xl bg-white border border-slate-200"
-                >
-                  <h3 className="font-display text-sm font-bold text-slate-950 mb-2">
-                    {st.audience}
-                  </h3>
-                  <p className="text-xs text-slate-600 leading-relaxed">{st.detail}</p>
-                </div>
+                <StaggerItem key={st.audience} className="flex">
+                  <motion.div
+                    whileHover={{ y: -4 }}
+                    transition={{ duration: 0.25, ease: ENTERPRISE_EASE }}
+                    className="w-full p-5 rounded-2xl bg-white border border-slate-200 hover:border-teal-700/40 hover:shadow-md hover:shadow-slate-900/5 transition-[box-shadow,border-color] duration-300"
+                  >
+                    <h3 className="font-display text-sm font-bold text-slate-950 mb-2">
+                      {st.audience}
+                    </h3>
+                    <p className="text-xs text-slate-600 leading-relaxed">{st.detail}</p>
+                  </motion.div>
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerContainer>
           </section>
         </div>
       </div>
@@ -1275,13 +1376,18 @@ export const SubPages: React.FC<SubPagesProps> = ({
     return (
       <div className="bg-white">
         <div className="bg-slate-950 text-white py-14 lg:py-20 border-b border-slate-800">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: ENTERPRISE_EASE }}
+            className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+          >
             <button
               type="button"
               onClick={() => onNavigate('home')}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-teal-300 hover:text-white mb-6"
+              className="group inline-flex items-center gap-1.5 text-sm font-medium text-teal-300 hover:text-white mb-6 transition-colors"
             >
-              <ArrowLeft className="w-4 h-4" />
+              <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform duration-200" />
               <span>Back to Home</span>
             </button>
             <p className="text-sm font-semibold text-teal-300 mb-2">{GCC_PAGE_DATA.kicker}</p>
@@ -1294,15 +1400,18 @@ export const SubPages: React.FC<SubPagesProps> = ({
             <p className="text-base sm:text-lg text-slate-300 max-w-3xl mb-8 leading-relaxed">
               {GCC_PAGE_DATA.heroDescription}
             </p>
-            <button
+            <motion.button
               type="button"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              transition={{ duration: 0.18, ease: ENTERPRISE_EASE }}
               onClick={() => onOpenConsultation('Global Capability Center (GCC) Strategy')}
-              className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-teal-600 hover:bg-teal-500 rounded-lg transition-colors"
+              className="group inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-teal-600 hover:bg-teal-500 rounded-lg transition-colors"
             >
               <span>{GCC_PAGE_DATA.ctaLabel}</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          </div>
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
+            </motion.button>
+          </motion.div>
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 space-y-20">
@@ -1318,193 +1427,210 @@ export const SubPages: React.FC<SubPagesProps> = ({
                 India workforce while retaining full ownership of operations and strategy.
               </p>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-stretch">
               {GCC_PAGE_DATA.ownershipBenefits.map((benefit, i) => (
-                <div
-                  key={benefit.title}
-                  className="p-5 rounded-2xl bg-slate-50 border border-slate-200"
-                >
-                  <div className="font-mono text-xs font-semibold text-teal-800 mb-2 tabular-nums">
-                    0{i + 1}
-                  </div>
-                  <h3 className="font-display text-base font-bold text-slate-950 mb-1.5">
-                    {benefit.title}
-                  </h3>
-                  <p className="text-xs text-slate-600 leading-relaxed">{benefit.detail}</p>
-                </div>
+                <StaggerItem key={benefit.title} className="flex">
+                  <motion.div
+                    whileHover={{ y: -4 }}
+                    transition={{ duration: 0.25, ease: ENTERPRISE_EASE }}
+                    className="w-full p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-teal-700/40 hover:shadow-md hover:shadow-slate-900/5 transition-[box-shadow,border-color] duration-300"
+                  >
+                    <div className="font-mono text-xs font-semibold text-teal-800 mb-2 tabular-nums">
+                      0{i + 1}
+                    </div>
+                    <h3 className="font-display text-base font-bold text-slate-950 mb-1.5">
+                      {benefit.title}
+                    </h3>
+                    <p className="text-xs text-slate-600 leading-relaxed">{benefit.detail}</p>
+                  </motion.div>
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerContainer>
           </section>
 
           {/* Two Pathways: Velocity vs Compliance */}
           <section className="pt-12 border-t border-slate-200">
-            <div className="max-w-3xl mb-10">
+            <FadeInSection className="max-w-3xl mb-10">
               <p className="text-sm font-semibold text-teal-800 mb-2">
                 Two Pathways. One Objective
               </p>
               <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-950">
                 Build a GCC That Works for You
               </h2>
-            </div>
+            </FadeInSection>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <StaggerContainer className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
               {[GCC_PAGE_DATA.velocityModel, GCC_PAGE_DATA.complianceModel].map((model, idx) => (
-                <div
-                  key={model.title}
-                  className={`p-7 sm:p-8 rounded-2xl border flex flex-col justify-between ${
-                    idx === 0
-                      ? 'bg-slate-950 text-white border-slate-900'
-                      : 'bg-slate-50 text-slate-950 border-slate-200'
-                  }`}
-                >
-                  <div>
-                    <p
-                      className={`text-xs font-semibold mb-1.5 ${
-                        idx === 0 ? 'text-teal-300' : 'text-teal-800'
-                      }`}
-                    >
-                      {model.badge}
-                    </p>
-                    <h3 className="font-display text-2xl font-bold mb-3">{model.title}</h3>
-                    <p
-                      className={`text-sm leading-relaxed mb-6 ${
-                        idx === 0 ? 'text-slate-300' : 'text-slate-600'
-                      }`}
-                    >
-                      {model.description}
-                    </p>
-
-                    <div className="space-y-3 mb-6">
-                      {model.steps.map((s) => (
-                        <div
-                          key={s.step}
-                          className={`p-3.5 rounded-xl border ${
-                            idx === 0
-                              ? 'bg-slate-900/90 border-slate-800'
-                              : 'bg-white border-slate-200'
-                          }`}
-                        >
-                          <div
-                            className={`font-mono text-xs font-semibold mb-1 ${
-                              idx === 0 ? 'text-teal-300' : 'text-teal-800'
-                            }`}
-                          >
-                            {s.step}
-                          </div>
-                          <div
-                            className={`text-xs leading-relaxed ${
-                              idx === 0 ? 'text-slate-300' : 'text-slate-600'
-                            }`}
-                          >
-                            {s.detail}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div
-                    className={`pt-5 border-t space-y-2 text-xs leading-relaxed ${
+                <StaggerItem key={model.title} className="flex">
+                  <motion.div
+                    whileHover={{ y: -4 }}
+                    transition={{ duration: 0.25, ease: ENTERPRISE_EASE }}
+                    className={`w-full p-7 sm:p-8 rounded-2xl border flex flex-col justify-between transition-[box-shadow,border-color] duration-300 ${
                       idx === 0
-                        ? 'border-slate-800 text-slate-300'
-                        : 'border-slate-200 text-slate-600'
+                        ? 'bg-slate-950 text-white border-slate-900 hover:border-teal-700/60 hover:shadow-xl hover:shadow-slate-900/20'
+                        : 'bg-slate-50 text-slate-950 border-slate-200 hover:border-teal-700/40 hover:shadow-lg hover:shadow-slate-900/5'
                     }`}
                   >
                     <div>
-                      <strong className={idx === 0 ? 'text-white' : 'text-slate-950'}>
-                        The Business Advantage:{' '}
-                      </strong>
-                      {model.advantage}
+                      <p
+                        className={`text-xs font-semibold mb-1.5 ${
+                          idx === 0 ? 'text-teal-300' : 'text-teal-800'
+                        }`}
+                      >
+                        {model.badge}
+                      </p>
+                      <h3 className="font-display text-2xl font-bold mb-3">{model.title}</h3>
+                      <p
+                        className={`text-sm leading-relaxed mb-6 ${
+                          idx === 0 ? 'text-slate-300' : 'text-slate-600'
+                        }`}
+                      >
+                        {model.description}
+                      </p>
+
+                      <div className="space-y-3 mb-6">
+                        {model.steps.map((s) => (
+                          <div
+                            key={s.step}
+                            className={`p-3.5 rounded-xl border ${
+                              idx === 0
+                                ? 'bg-slate-900/90 border-slate-800'
+                                : 'bg-white border-slate-200'
+                            }`}
+                          >
+                            <div
+                              className={`font-mono text-xs font-semibold mb-1 ${
+                                idx === 0 ? 'text-teal-300' : 'text-teal-800'
+                              }`}
+                            >
+                              {s.step}
+                            </div>
+                            <div
+                              className={`text-xs leading-relaxed ${
+                                idx === 0 ? 'text-slate-300' : 'text-slate-600'
+                              }`}
+                            >
+                              {s.detail}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
                     </div>
-                    <div>
-                      <strong className={idx === 0 ? 'text-white' : 'text-slate-950'}>
-                        Ideal For:{' '}
-                      </strong>
-                      {model.idealFor}
+
+                    <div
+                      className={`pt-5 border-t space-y-2 text-xs leading-relaxed ${
+                        idx === 0
+                          ? 'border-slate-800 text-slate-300'
+                          : 'border-slate-200 text-slate-600'
+                      }`}
+                    >
+                      <div>
+                        <strong className={idx === 0 ? 'text-white' : 'text-slate-950'}>
+                          The Business Advantage:{' '}
+                        </strong>
+                        {model.advantage}
+                      </div>
+                      <div>
+                        <strong className={idx === 0 ? 'text-white' : 'text-slate-950'}>
+                          Ideal For:{' '}
+                        </strong>
+                        {model.idealFor}
+                      </div>
                     </div>
-                  </div>
-                </div>
+                  </motion.div>
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerContainer>
           </section>
 
           {/* Why APN for Your India GCC */}
           <section className="pt-12 border-t border-slate-200">
-            <div className="max-w-3xl mb-10">
+            <FadeInSection className="max-w-3xl mb-10">
               <p className="text-sm font-semibold text-teal-800 mb-2">
                 More Than a Recruiter. A Partner in Building Your Capability.
               </p>
               <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-950">
                 Why APN for Your India GCC?
               </h2>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            </FadeInSection>
+            <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
               {GCC_PAGE_DATA.whyApnGcc.map((reason) => (
-                <div key={reason.title} className="p-6 rounded-2xl bg-white border border-slate-200">
-                  <h3 className="font-display text-lg font-bold text-slate-950 mb-2">
-                    {reason.title}
-                  </h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">{reason.detail}</p>
-                </div>
+                <StaggerItem key={reason.title} className="flex">
+                  <motion.div
+                    whileHover={{ y: -4 }}
+                    transition={{ duration: 0.25, ease: ENTERPRISE_EASE }}
+                    className="w-full p-6 rounded-2xl bg-white border border-slate-200 hover:border-teal-700/40 hover:shadow-lg hover:shadow-slate-900/5 transition-[box-shadow,border-color] duration-300"
+                  >
+                    <h3 className="font-display text-lg font-bold text-slate-950 mb-2">
+                      {reason.title}
+                    </h3>
+                    <p className="text-sm text-slate-600 leading-relaxed">{reason.detail}</p>
+                  </motion.div>
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerContainer>
           </section>
 
           {/* Model Comparison */}
-          <section className="pt-12 border-t border-slate-200 space-y-8">
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-950">
-              Which GCC Talent Model Is Right for You?
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="p-7 rounded-2xl bg-slate-50 border border-slate-200">
-                <h3 className="font-display text-xl font-bold text-slate-950 mb-4">
-                  Choose Velocity When:
-                </h3>
-                <ul className="space-y-3">
-                  {GCC_PAGE_DATA.chooseVelocityWhen.map((item) => (
-                    <li key={item} className="flex items-start gap-2.5 text-sm text-slate-700">
-                      <CheckCircle2 className="w-4 h-4 text-teal-700 mt-0.5 shrink-0" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
+          <FadeInSection>
+            <section className="pt-12 border-t border-slate-200 space-y-8">
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-950">
+                Which GCC Talent Model Is Right for You?
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="p-7 rounded-2xl bg-slate-50 border border-slate-200">
+                  <h3 className="font-display text-xl font-bold text-slate-950 mb-4">
+                    Choose Velocity When:
+                  </h3>
+                  <ul className="space-y-3">
+                    {GCC_PAGE_DATA.chooseVelocityWhen.map((item) => (
+                      <li key={item} className="flex items-start gap-2.5 text-sm text-slate-700">
+                        <CheckCircle2 className="w-4 h-4 text-teal-700 mt-0.5 shrink-0" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="p-7 rounded-2xl bg-slate-50 border border-slate-200">
+                  <h3 className="font-display text-xl font-bold text-slate-950 mb-4">
+                    Choose Compliance When:
+                  </h3>
+                  <ul className="space-y-3">
+                    {GCC_PAGE_DATA.chooseComplianceWhen.map((item) => (
+                      <li key={item} className="flex items-start gap-2.5 text-sm text-slate-700">
+                        <CheckCircle2 className="w-4 h-4 text-teal-700 mt-0.5 shrink-0" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
 
-              <div className="p-7 rounded-2xl bg-slate-50 border border-slate-200">
-                <h3 className="font-display text-xl font-bold text-slate-950 mb-4">
-                  Choose Compliance When:
-                </h3>
-                <ul className="space-y-3">
-                  {GCC_PAGE_DATA.chooseComplianceWhen.map((item) => (
-                    <li key={item} className="flex items-start gap-2.5 text-sm text-slate-700">
-                      <CheckCircle2 className="w-4 h-4 text-teal-700 mt-0.5 shrink-0" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
+              <div className="p-8 rounded-2xl bg-slate-950 text-white flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div>
+                  <h3 className="font-display text-xl font-bold mb-1.5">
+                    Your GCC Vision. Our Talent Expertise. Let&apos;s Build Your India Team.
+                  </h3>
+                  <p className="text-sm text-slate-300 max-w-2xl">
+                    Start with the roles you need. Choose the model that fits. Build the capability
+                    you own.
+                  </p>
+                </div>
+                <motion.button
+                  type="button"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  transition={{ duration: 0.18, ease: ENTERPRISE_EASE }}
+                  onClick={() => onOpenConsultation('Global Capability Center (GCC) Strategy')}
+                  className="group inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-teal-600 hover:bg-teal-500 rounded-lg transition-colors whitespace-nowrap shrink-0"
+                >
+                  <span>{GCC_PAGE_DATA.ctaLabel}</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
+                </motion.button>
               </div>
-            </div>
-
-            <div className="p-8 rounded-2xl bg-slate-950 text-white flex flex-col md:flex-row md:items-center justify-between gap-6">
-              <div>
-                <h3 className="font-display text-xl font-bold mb-1.5">
-                  Your GCC Vision. Our Talent Expertise. Let&apos;s Build Your India Team.
-                </h3>
-                <p className="text-sm text-slate-300 max-w-2xl">
-                  Start with the roles you need. Choose the model that fits. Build the capability
-                  you own.
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => onOpenConsultation('Global Capability Center (GCC) Strategy')}
-                className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-teal-600 hover:bg-teal-500 rounded-lg transition-colors whitespace-nowrap shrink-0"
-              >
-                <span>{GCC_PAGE_DATA.ctaLabel}</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
-          </section>
+            </section>
+          </FadeInSection>
         </div>
       </div>
     );
@@ -1535,13 +1661,18 @@ export const SubPages: React.FC<SubPagesProps> = ({
     return (
       <div className="bg-white">
         <div className="bg-slate-950 text-white py-14 lg:py-20 border-b border-slate-800">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: ENTERPRISE_EASE }}
+            className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+          >
             <button
               type="button"
               onClick={() => onNavigate('home')}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-teal-300 hover:text-white mb-6"
+              className="group inline-flex items-center gap-1.5 text-sm font-medium text-teal-300 hover:text-white mb-6 transition-colors"
             >
-              <ArrowLeft className="w-4 h-4" />
+              <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform duration-200" />
               <span>Back to Home</span>
             </button>
             <p className="text-sm font-semibold text-teal-300 mb-2">{config.kicker}</p>
@@ -1549,29 +1680,38 @@ export const SubPages: React.FC<SubPagesProps> = ({
               {config.title}
             </h1>
             <p className="text-base sm:text-lg text-slate-300 max-w-2xl mb-8">{config.lead}</p>
-            <button
+            <motion.button
               type="button"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              transition={{ duration: 0.18, ease: ENTERPRISE_EASE }}
               onClick={() => onOpenConsultation(config.title)}
-              className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-teal-600 hover:bg-teal-500 rounded-lg transition-colors"
+              className="group inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-teal-600 hover:bg-teal-500 rounded-lg transition-colors"
             >
               <span>Request Free Consultation</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          </div>
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
+            </motion.button>
+          </motion.div>
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
             {config.cards.map((card, i) => (
-              <div key={card.title} className="p-6 rounded-2xl bg-slate-50 border border-slate-200">
-                <div className="font-mono text-xs font-semibold text-teal-800 mb-3 tabular-nums">
-                  0{i + 1}
-                </div>
-                <h2 className="font-display text-xl font-bold text-slate-950 mb-2">{card.title}</h2>
-                <p className="text-sm text-slate-600 leading-relaxed">{card.desc}</p>
-              </div>
+              <StaggerItem key={card.title} className="flex">
+                <motion.div
+                  whileHover={{ y: -4 }}
+                  transition={{ duration: 0.25, ease: ENTERPRISE_EASE }}
+                  className="w-full p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-teal-700/40 hover:shadow-lg hover:shadow-slate-900/5 transition-[box-shadow,border-color] duration-300"
+                >
+                  <div className="font-mono text-xs font-semibold text-teal-800 mb-3 tabular-nums">
+                    0{i + 1}
+                  </div>
+                  <h2 className="font-display text-xl font-bold text-slate-950 mb-2">{card.title}</h2>
+                  <p className="text-sm text-slate-600 leading-relaxed">{card.desc}</p>
+                </motion.div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerContainer>
         </div>
       </div>
     );
@@ -1650,39 +1790,45 @@ export const SubPages: React.FC<SubPagesProps> = ({
               </button>
             </div>
           ) : (
-            <div className="space-y-4">
+            <StaggerContainer className="space-y-4">
               {filteredJobs.map((job) => (
-                <div
-                  key={job.id}
-                  className="p-6 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-6"
-                >
-                  <div className="space-y-2 max-w-3xl">
-                    <div className="text-xs text-slate-500">
-                      <span className="font-semibold text-teal-800">{job.practice}</span>
-                      <span aria-hidden="true"> · </span>
-                      <span>{job.location}</span>
-                      <span aria-hidden="true"> · </span>
-                      <span>{job.type}</span>
-                      <span aria-hidden="true"> · </span>
-                      <span>{job.experience}</span>
-                    </div>
-                    <h2 className="font-display text-xl font-bold text-slate-950">{job.title}</h2>
-                    <p className="text-sm text-slate-600">{job.summary}</p>
-                    <div className="text-xs text-slate-500 pt-1">
-                      <span className="font-semibold text-slate-700">Core Stack:</span>{' '}
-                      {job.skills.join(' · ')}
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => onOpenConsultation(`Job Application: ${job.title}`)}
-                    className="px-5 py-2.5 text-sm font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg transition-colors whitespace-nowrap shrink-0 self-start lg:self-center"
+                <StaggerItem key={job.id}>
+                  <motion.div
+                    whileHover={{ y: -3 }}
+                    transition={{ duration: 0.25, ease: ENTERPRISE_EASE }}
+                    className="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-teal-700/40 hover:shadow-md hover:shadow-slate-900/5 transition-[box-shadow,border-color] duration-300 flex flex-col lg:flex-row lg:items-center justify-between gap-6"
                   >
-                    Apply Now
-                  </button>
-                </div>
+                    <div className="space-y-2 max-w-3xl">
+                      <div className="text-xs text-slate-500">
+                        <span className="font-semibold text-teal-800">{job.practice}</span>
+                        <span aria-hidden="true"> · </span>
+                        <span>{job.location}</span>
+                        <span aria-hidden="true"> · </span>
+                        <span>{job.type}</span>
+                        <span aria-hidden="true"> · </span>
+                        <span>{job.experience}</span>
+                      </div>
+                      <h2 className="font-display text-xl font-bold text-slate-950">{job.title}</h2>
+                      <p className="text-sm text-slate-600">{job.summary}</p>
+                      <div className="text-xs text-slate-500 pt-1">
+                        <span className="font-semibold text-slate-700">Core Stack:</span>{' '}
+                        {job.skills.join(' · ')}
+                      </div>
+                    </div>
+                    <motion.button
+                      type="button"
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.98 }}
+                      transition={{ duration: 0.18, ease: ENTERPRISE_EASE }}
+                      onClick={() => onOpenConsultation(`Job Application: ${job.title}`)}
+                      className="px-5 py-2.5 text-sm font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg transition-colors whitespace-nowrap shrink-0 self-start lg:self-center"
+                    >
+                      Apply Now
+                    </motion.button>
+                  </motion.div>
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerContainer>
           )}
         </div>
       </div>
@@ -1718,133 +1864,153 @@ export const SubPages: React.FC<SubPagesProps> = ({
       const hasVideoError = Boolean(videoErrors[webinar.id]);
 
       return (
-        <div
-          key={webinar.id}
-          className="rounded-2xl bg-slate-50 border border-slate-200 overflow-hidden flex flex-col justify-between"
-        >
-          <div>
-            {/* Inline Video Player for Recorded Webinars */}
-            {hasVideo && (
-              <div className="aspect-video w-full bg-slate-950 border-b border-slate-200 relative">
-                {hasVideoError ? (
-                  <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center text-white bg-gradient-to-br from-slate-900 to-teal-950">
-                    <Play className="w-8 h-8 text-teal-400 mb-2" />
-                    <p className="text-sm font-semibold mb-1">{webinar.title}</p>
-                    <a
-                      href={webinar.videoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-xs font-semibold text-teal-300 underline underline-offset-4 mt-1"
+        <StaggerItem key={webinar.id} className="flex">
+          <motion.div
+            whileHover={{ y: -4 }}
+            transition={{ duration: 0.25, ease: ENTERPRISE_EASE }}
+            className="w-full rounded-2xl bg-slate-50 border border-slate-200 hover:border-teal-700/40 hover:shadow-lg hover:shadow-slate-900/5 transition-[box-shadow,border-color] duration-300 overflow-hidden flex flex-col justify-between"
+          >
+            <div>
+              {/* Inline Video Player for Recorded Webinars */}
+              {hasVideo && (
+                <div className="aspect-video w-full bg-slate-950 border-b border-slate-200 relative">
+                  {hasVideoError ? (
+                    <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center text-white bg-gradient-to-br from-slate-900 to-teal-950">
+                      <Play className="w-8 h-8 text-teal-400 mb-2" />
+                      <p className="text-sm font-semibold mb-1">{webinar.title}</p>
+                      <a
+                        href={webinar.videoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs font-semibold text-teal-300 underline underline-offset-4 mt-1"
+                      >
+                        Open Video Stream Directly →
+                      </a>
+                    </div>
+                  ) : (
+                    <video
+                      src={webinar.videoUrl}
+                      poster={webinar.posterUrl}
+                      controls
+                      preload="metadata"
+                      playsInline
+                      controlsList="nodownload"
+                      onError={() => markVideoError(webinar.id)}
+                      className="w-full h-full object-cover"
                     >
-                      Open Video Stream Directly →
-                    </a>
-                  </div>
-                ) : (
-                  <video
-                    src={webinar.videoUrl}
-                    poster={webinar.posterUrl}
-                    controls
-                    preload="metadata"
-                    playsInline
-                    controlsList="nodownload"
-                    onError={() => markVideoError(webinar.id)}
-                    className="w-full h-full object-cover"
-                  >
-                    Your browser does not support embedded HTML5 video.
-                  </video>
-                )}
+                      Your browser does not support embedded HTML5 video.
+                    </video>
+                  )}
+                </div>
+              )}
+
+              <div className="p-6 sm:p-7">
+                <div className="text-xs text-slate-500 mb-3">
+                  <span className="font-semibold text-teal-800">
+                    {webinar.status === 'Upcoming' ? 'Upcoming' : 'Watch Online'}
+                  </span>
+                  <span aria-hidden="true"> · </span>
+                  <span>{webinar.topicFocus}</span>
+                  <span aria-hidden="true"> · </span>
+                  <span>{webinar.duration}</span>
+                </div>
+
+                <h3 className="font-display text-xl font-bold text-slate-950 mb-3 leading-snug">
+                  {webinar.title}
+                </h3>
+
+                <div className="flex items-center gap-2 text-xs text-slate-600 mb-3">
+                  <Calendar className="w-4 h-4 text-teal-700 shrink-0" />
+                  <span>{webinar.date}</span>
+                </div>
+
+                <p className="text-sm text-slate-600 leading-relaxed mb-4">{webinar.summary}</p>
+
+                <ul className="space-y-2 mb-5 pt-4 border-t border-slate-200/80">
+                  {webinar.takeaways.map((point) => (
+                    <li key={point} className="flex items-start gap-2 text-xs text-slate-700">
+                      <Check className="w-3.5 h-3.5 text-teal-700 mt-0.5 shrink-0" />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <p className="text-xs text-slate-500">
+                  <span className="font-semibold text-slate-700">Speakers:</span> {webinar.speakers}
+                </p>
               </div>
-            )}
-
-            <div className="p-6 sm:p-7">
-              <div className="text-xs text-slate-500 mb-3">
-                <span className="font-semibold text-teal-800">
-                  {webinar.status === 'Upcoming' ? 'Upcoming' : 'Watch Online'}
-                </span>
-                <span aria-hidden="true"> · </span>
-                <span>{webinar.topicFocus}</span>
-                <span aria-hidden="true"> · </span>
-                <span>{webinar.duration}</span>
-              </div>
-
-              <h3 className="font-display text-xl font-bold text-slate-950 mb-3 leading-snug">
-                {webinar.title}
-              </h3>
-
-              <div className="flex items-center gap-2 text-xs text-slate-600 mb-3">
-                <Calendar className="w-4 h-4 text-teal-700 shrink-0" />
-                <span>{webinar.date}</span>
-              </div>
-
-              <p className="text-sm text-slate-600 leading-relaxed mb-4">{webinar.summary}</p>
-
-              <ul className="space-y-2 mb-5 pt-4 border-t border-slate-200/80">
-                {webinar.takeaways.map((point) => (
-                  <li key={point} className="flex items-start gap-2 text-xs text-slate-700">
-                    <Check className="w-3.5 h-3.5 text-teal-700 mt-0.5 shrink-0" />
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <p className="text-xs text-slate-500">
-                <span className="font-semibold text-slate-700">Speakers:</span> {webinar.speakers}
-              </p>
             </div>
-          </div>
 
-          <div className="px-6 sm:px-7 pb-6 pt-4 border-t border-slate-200 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5">
-            {hasVideo ? (
-              <button
-                type="button"
-                onClick={() => setActiveVideoWebinar(webinar)}
-                className="min-w-0 flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 text-sm font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg transition-colors whitespace-nowrap"
-              >
-                <Play className="w-4 h-4 shrink-0" />
-                <span>Watch Online</span>
-              </button>
-            ) : registration ? (
-              <button
-                type="button"
-                onClick={() => onOpenWebinarPortal(webinar.id)}
-                className="min-w-0 flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 text-sm font-semibold text-teal-900 bg-teal-50 border border-teal-300 hover:bg-teal-100 rounded-lg transition-colors whitespace-nowrap"
-              >
-                <CheckCircle2 className="w-4 h-4 text-teal-700 shrink-0" />
-                <span className="truncate">Registered ({registration.confirmationId})</span>
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => onOpenWebinarPortal(webinar.id)}
-                className="min-w-0 flex-1 py-2.5 px-4 text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition-colors whitespace-nowrap"
-              >
-                Register in APN Portal
-              </button>
-            )}
+            <div className="px-6 sm:px-7 pb-6 pt-4 border-t border-slate-200 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5">
+              {hasVideo ? (
+                <motion.button
+                  type="button"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  transition={{ duration: 0.18, ease: ENTERPRISE_EASE }}
+                  onClick={() => setActiveVideoWebinar(webinar)}
+                  className="min-w-0 flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 text-sm font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg transition-colors whitespace-nowrap"
+                >
+                  <Play className="w-4 h-4 shrink-0" />
+                  <span>Watch Online</span>
+                </motion.button>
+              ) : registration ? (
+                <motion.button
+                  type="button"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  transition={{ duration: 0.18, ease: ENTERPRISE_EASE }}
+                  onClick={() => onOpenWebinarPortal(webinar.id)}
+                  className="min-w-0 flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 text-sm font-semibold text-teal-900 bg-teal-50 border border-teal-300 hover:bg-teal-100 rounded-lg transition-colors whitespace-nowrap"
+                >
+                  <CheckCircle2 className="w-4 h-4 text-teal-700 shrink-0" />
+                  <span className="truncate">Registered ({registration.confirmationId})</span>
+                </motion.button>
+              ) : (
+                <motion.button
+                  type="button"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  transition={{ duration: 0.18, ease: ENTERPRISE_EASE }}
+                  onClick={() => onOpenWebinarPortal(webinar.id)}
+                  className="min-w-0 flex-1 py-2.5 px-4 text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition-colors whitespace-nowrap"
+                >
+                  Register in APN Portal
+                </motion.button>
+              )}
 
-            <button
-              type="button"
-              onClick={() => onOpenWebinarPortal(webinar.status === 'Upcoming' ? webinar.id : undefined)}
-              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 text-xs font-semibold text-teal-800 border border-slate-300 bg-white hover:bg-slate-100 rounded-lg transition-colors whitespace-nowrap shrink-0"
-            >
-              <span>APN Portal</span>
-              <ArrowRight className="w-3.5 h-3.5 shrink-0" />
-            </button>
-          </div>
-        </div>
+              <motion.button
+                type="button"
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                transition={{ duration: 0.18, ease: ENTERPRISE_EASE }}
+                onClick={() => onOpenWebinarPortal(webinar.status === 'Upcoming' ? webinar.id : undefined)}
+                className="group/btn inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 text-xs font-semibold text-teal-800 border border-slate-300 bg-white hover:bg-slate-100 rounded-lg transition-colors whitespace-nowrap shrink-0"
+              >
+                <span>APN Portal</span>
+                <ArrowRight className="w-3.5 h-3.5 shrink-0 group-hover/btn:translate-x-1 transition-transform duration-200" />
+              </motion.button>
+            </div>
+          </motion.div>
+        </StaggerItem>
       );
     };
 
     return (
       <div className="bg-white">
         <div className="bg-slate-950 text-white py-14 lg:py-20 border-b border-slate-800">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: ENTERPRISE_EASE }}
+            className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+          >
             <button
               type="button"
               onClick={() => onNavigate('home')}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-teal-300 hover:text-white mb-6"
+              className="group inline-flex items-center gap-1.5 text-sm font-medium text-teal-300 hover:text-white mb-6 transition-colors"
             >
-              <ArrowLeft className="w-4 h-4" />
+              <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform duration-200" />
               <span>Back to Home</span>
             </button>
 
@@ -1863,24 +2029,30 @@ export const SubPages: React.FC<SubPagesProps> = ({
               </div>
 
               <div className="flex flex-wrap gap-3 shrink-0">
-                <button
+                <motion.button
                   type="button"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  transition={{ duration: 0.18, ease: ENTERPRISE_EASE }}
                   onClick={() => onOpenWebinarPortal()}
-                  className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-teal-600 hover:bg-teal-500 rounded-lg transition-colors whitespace-nowrap"
+                  className="group inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-teal-600 hover:bg-teal-500 rounded-lg transition-colors whitespace-nowrap"
                 >
                   <span>Open APN Registration Portal</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-                <button
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
+                </motion.button>
+                <motion.button
                   type="button"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  transition={{ duration: 0.18, ease: ENTERPRISE_EASE }}
                   onClick={() => onOpenConsultation('Private Team Briefing / Webinar Request')}
                   className="px-5 py-3 text-sm font-semibold text-white border border-slate-700 hover:bg-slate-900 rounded-lg transition-colors whitespace-nowrap"
                 >
                   Request Custom Briefing
-                </button>
+                </motion.button>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 space-y-14">
@@ -1922,7 +2094,7 @@ export const SubPages: React.FC<SubPagesProps> = ({
           {/* Watch Online Webinars Section */}
           {(webinarFilter === 'All' || webinarFilter === 'On-Demand') && (
             <section aria-labelledby="watch-online-webinars-heading">
-              <div className="mb-6">
+              <FadeInSection className="mb-6">
                 <p className="text-xs font-semibold text-teal-800 mb-1">
                   Stream Full Sessions · apnconsultinginc.com/webinars
                 </p>
@@ -1932,17 +2104,17 @@ export const SubPages: React.FC<SubPagesProps> = ({
                 >
                   Watch Webinars Online
                 </h2>
-              </div>
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              </FadeInSection>
+              <StaggerContainer className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
                 {recordedWebinars.map(renderWebinarCard)}
-              </div>
+              </StaggerContainer>
             </section>
           )}
 
           {/* Upcoming Webinars Section */}
           {(webinarFilter === 'All' || webinarFilter === 'Upcoming') && (
             <section aria-labelledby="upcoming-webinars-heading">
-              <div className="mb-6">
+              <FadeInSection className="mb-6">
                 <p className="text-xs font-semibold text-teal-800 mb-1">Live Schedule</p>
                 <h2
                   id="upcoming-webinars-heading"
@@ -1950,10 +2122,10 @@ export const SubPages: React.FC<SubPagesProps> = ({
                 >
                   Upcoming Webinars
                 </h2>
-              </div>
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              </FadeInSection>
+              <StaggerContainer className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
                 {upcomingWebinars.map(renderWebinarCard)}
-              </div>
+              </StaggerContainer>
             </section>
           )}
         </div>
@@ -2084,13 +2256,18 @@ export const SubPages: React.FC<SubPagesProps> = ({
     return (
       <div className="bg-white">
         <div className="bg-slate-950 text-white py-14 lg:py-20 border-b border-slate-800">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: ENTERPRISE_EASE }}
+            className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+          >
             <button
               type="button"
               onClick={() => onNavigate('home')}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-teal-300 hover:text-white mb-6"
+              className="group inline-flex items-center gap-1.5 text-sm font-medium text-teal-300 hover:text-white mb-6 transition-colors"
             >
-              <ArrowLeft className="w-4 h-4" />
+              <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform duration-200" />
               <span>Back to Home</span>
             </button>
 
@@ -2109,20 +2286,23 @@ export const SubPages: React.FC<SubPagesProps> = ({
                 </p>
               </div>
 
-              <button
+              <motion.button
                 type="button"
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                transition={{ duration: 0.18, ease: ENTERPRISE_EASE }}
                 onClick={() => onNavigate('admin-blogs')}
-                className={`inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 self-start lg:self-auto ${
+                className={`group inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 self-start lg:self-auto ${
                   isAdmin
                     ? 'text-white bg-teal-600 hover:bg-teal-500'
                     : 'text-slate-200 bg-slate-900 hover:bg-slate-800 border border-slate-700'
                 }`}
               >
                 <span>{isAdmin ? 'Manage Blogs (CMS Admin)' : 'Blog CMS Sign-In'}</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
+              </motion.button>
             </div>
-          </div>
+          </motion.div>
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
@@ -2143,69 +2323,72 @@ export const SubPages: React.FC<SubPagesProps> = ({
             ))}
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
             {posts.map((post) => (
-              <article
-                key={post.id}
-                className="border border-slate-200 rounded-2xl overflow-hidden bg-white flex flex-col justify-between hover:border-teal-700/40 transition-colors"
-              >
-                <div>
-                  <div className="aspect-[16/10] w-full bg-slate-900 border-b border-slate-100 overflow-hidden">
-                    {post.image ? (
-                      <SafeImage
-                        src={post.image}
-                        alt={post.imageAlt || post.title}
-                        className="w-full h-full object-cover"
-                        fallbackTitle={post.category}
-                        fallbackSubtitle={post.title}
-                      />
-                    ) : (
-                      <div className="w-full h-full bg-gradient-to-br from-slate-900 to-teal-950 p-6 flex flex-col justify-end text-white">
-                        <span className="text-xs font-medium text-teal-300 mb-1">
-                          {post.category}
-                        </span>
-                        <span className="font-display font-bold text-base line-clamp-2">
-                          {post.title}
-                        </span>
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="p-6">
-                    <div className="text-xs text-slate-500 mb-2.5">
-                      <span className="font-medium text-teal-800">{post.category}</span>
-                      <span aria-hidden="true"> · </span>
-                      <span>{post.date}</span>
-                      <span aria-hidden="true"> · </span>
-                      <span>{post.readTime}</span>
+              <StaggerItem key={post.id} className="flex">
+                <motion.article
+                  whileHover={{ y: -4 }}
+                  transition={{ duration: 0.25, ease: ENTERPRISE_EASE }}
+                  className="group w-full border border-slate-200 rounded-2xl overflow-hidden bg-white flex flex-col justify-between hover:border-teal-700/40 hover:shadow-lg hover:shadow-slate-900/5 transition-[box-shadow,border-color] duration-300"
+                >
+                  <div>
+                    <div className="aspect-[16/10] w-full bg-slate-900 border-b border-slate-100 overflow-hidden">
+                      {post.image ? (
+                        <SafeImage
+                          src={post.image}
+                          alt={post.imageAlt || post.title}
+                          className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                          fallbackTitle={post.category}
+                          fallbackSubtitle={post.title}
+                        />
+                      ) : (
+                        <div className="w-full h-full bg-gradient-to-br from-slate-900 to-teal-950 p-6 flex flex-col justify-end text-white">
+                          <span className="text-xs font-medium text-teal-300 mb-1">
+                            {post.category}
+                          </span>
+                          <span className="font-display font-bold text-base line-clamp-2">
+                            {post.title}
+                          </span>
+                        </div>
+                      )}
                     </div>
-                    <h2 className="font-display text-lg font-bold text-slate-950 mb-2.5 leading-snug">
-                      <button
-                        type="button"
-                        onClick={() => onSelectArticle(post)}
-                        className="text-left hover:text-teal-800 transition-colors"
-                      >
-                        {post.title}
-                      </button>
-                    </h2>
-                    <p className="text-sm text-slate-600 leading-relaxed">{post.excerpt}</p>
-                  </div>
-                </div>
 
-                <div className="px-6 py-4 border-t border-slate-100 flex items-center justify-between gap-3">
-                  <span className="text-xs text-slate-500 truncate">{post.author}</span>
-                  <button
-                    type="button"
-                    onClick={() => onSelectArticle(post)}
-                    className="inline-flex items-center gap-1 text-sm font-semibold text-teal-800 hover:text-teal-950 whitespace-nowrap shrink-0"
-                  >
-                    <span>Read Article</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </article>
+                    <div className="p-6">
+                      <div className="text-xs text-slate-500 mb-2.5">
+                        <span className="font-medium text-teal-800">{post.category}</span>
+                        <span aria-hidden="true"> · </span>
+                        <span>{post.date}</span>
+                        <span aria-hidden="true"> · </span>
+                        <span>{post.readTime}</span>
+                      </div>
+                      <h2 className="font-display text-lg font-bold text-slate-950 mb-2.5 leading-snug">
+                        <button
+                          type="button"
+                          onClick={() => onSelectArticle(post)}
+                          className="text-left group-hover:text-teal-900 hover:text-teal-800 transition-colors"
+                        >
+                          {post.title}
+                        </button>
+                      </h2>
+                      <p className="text-sm text-slate-600 leading-relaxed">{post.excerpt}</p>
+                    </div>
+                  </div>
+
+                  <div className="px-6 py-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                    <span className="text-xs text-slate-500 truncate">{post.author}</span>
+                    <button
+                      type="button"
+                      onClick={() => onSelectArticle(post)}
+                      className="inline-flex items-center gap-1 text-sm font-semibold text-teal-800 hover:text-teal-950 whitespace-nowrap shrink-0"
+                    >
+                      <span>Read Article</span>
+                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-200" />
+                    </button>
+                  </div>
+                </motion.article>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerContainer>
         </div>
       </div>
     );
@@ -2216,13 +2399,18 @@ export const SubPages: React.FC<SubPagesProps> = ({
     return (
       <div className="bg-white">
         <div className="bg-slate-950 text-white py-14 lg:py-20 border-b border-slate-800">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: ENTERPRISE_EASE }}
+            className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+          >
             <button
               type="button"
               onClick={() => onNavigate('home')}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-teal-300 hover:text-white mb-6"
+              className="group inline-flex items-center gap-1.5 text-sm font-medium text-teal-300 hover:text-white mb-6 transition-colors"
             >
-              <ArrowLeft className="w-4 h-4" />
+              <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform duration-200" />
               <span>Back to Home</span>
             </button>
             <p className="text-sm font-semibold text-teal-300 mb-2">
@@ -2235,13 +2423,13 @@ export const SubPages: React.FC<SubPagesProps> = ({
               Predictable monthly ServiceNow administration, architecture, automated QA
               governance, and flexible engineering capacity tailored to your roadmap.
             </p>
-          </div>
+          </motion.div>
         </div>
 
         <PricingTiersSection onSelectPricing={onSelectPricing} />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-          <div className="p-8 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <FadeInSection className="p-8 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
               <h2 className="font-display text-xl font-bold text-slate-950 mb-1.5">
                 Need a Custom Multi-Instance, GCC, or Country Enablement SOW?
@@ -2251,15 +2439,18 @@ export const SubPages: React.FC<SubPagesProps> = ({
                 ServiceNow teams, and India GCC workforce scaling agreements.
               </p>
             </div>
-            <button
+            <motion.button
               type="button"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              transition={{ duration: 0.18, ease: ENTERPRISE_EASE }}
               onClick={() => onOpenConsultation('Custom Enterprise Pricing & SOW')}
-              className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg transition-colors whitespace-nowrap shrink-0"
+              className="group inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg transition-colors whitespace-nowrap shrink-0"
             >
               <span>Request Custom Quote</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          </div>
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
+            </motion.button>
+          </FadeInSection>
         </div>
       </div>
     );
@@ -2269,13 +2460,18 @@ export const SubPages: React.FC<SubPagesProps> = ({
   return (
     <div className="bg-white">
       <div className="bg-slate-950 text-white py-14 lg:py-20 border-b border-slate-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, ease: ENTERPRISE_EASE }}
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+        >
           <button
             type="button"
             onClick={() => onNavigate('home')}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-teal-300 hover:text-white mb-6"
+            className="group inline-flex items-center gap-1.5 text-sm font-medium text-teal-300 hover:text-white mb-6 transition-colors"
           >
-            <ArrowLeft className="w-4 h-4" />
+            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform duration-200" />
             <span>Back to Home</span>
           </button>
           <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight mb-4">
@@ -2285,36 +2481,48 @@ export const SubPages: React.FC<SubPagesProps> = ({
             Reach our Monmouth Junction Corporate Headquarters or regional delivery hubs across
             Canada, the United Kingdom, and India.
           </p>
-        </div>
+        </motion.div>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
-          <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200">
-            <Building2 className="w-5 h-5 text-teal-700 mb-3" />
-            <h2 className="font-display font-bold text-slate-950 mb-2">
-              {COMPANY_CONTACT.headquarters.title}
-            </h2>
-            <div className="text-sm text-slate-600 space-y-0.5 mb-3">
-              {COMPANY_CONTACT.headquarters.lines.map((l) => (
-                <div key={l}>{l}</div>
-              ))}
-            </div>
-            <div className="text-xs font-mono text-teal-800">{COMPANY_CONTACT.phone}</div>
-          </div>
-
-          {GLOBAL_OFFICES.map((office) => (
-            <div key={office.region} className="p-6 rounded-2xl bg-slate-50 border border-slate-200">
-              <Globe className="w-5 h-5 text-teal-700 mb-3" />
-              <h2 className="font-display font-bold text-slate-950 mb-2">{office.title}</h2>
-              <div className="text-sm text-slate-600 space-y-0.5">
-                {office.lines.map((l) => (
+        <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10 items-stretch">
+          <StaggerItem className="flex">
+            <motion.div
+              whileHover={{ y: -4 }}
+              transition={{ duration: 0.25, ease: ENTERPRISE_EASE }}
+              className="w-full p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-teal-700/40 hover:shadow-md hover:shadow-slate-900/5 transition-[box-shadow,border-color] duration-300"
+            >
+              <Building2 className="w-5 h-5 text-teal-700 mb-3" />
+              <h2 className="font-display font-bold text-slate-950 mb-2">
+                {COMPANY_CONTACT.headquarters.title}
+              </h2>
+              <div className="text-sm text-slate-600 space-y-0.5 mb-3">
+                {COMPANY_CONTACT.headquarters.lines.map((l) => (
                   <div key={l}>{l}</div>
                 ))}
               </div>
-            </div>
+              <div className="text-xs font-mono text-teal-800">{COMPANY_CONTACT.phone}</div>
+            </motion.div>
+          </StaggerItem>
+
+          {GLOBAL_OFFICES.map((office) => (
+            <StaggerItem key={office.region} className="flex">
+              <motion.div
+                whileHover={{ y: -4 }}
+                transition={{ duration: 0.25, ease: ENTERPRISE_EASE }}
+                className="w-full p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-teal-700/40 hover:shadow-md hover:shadow-slate-900/5 transition-[box-shadow,border-color] duration-300"
+              >
+                <Globe className="w-5 h-5 text-teal-700 mb-3" />
+                <h2 className="font-display font-bold text-slate-950 mb-2">{office.title}</h2>
+                <div className="text-sm text-slate-600 space-y-0.5">
+                  {office.lines.map((l) => (
+                    <div key={l}>{l}</div>
+                  ))}
+                </div>
+              </motion.div>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerContainer>
       </div>
 
       <LetsConnectSection onOpenPrivacy={onOpenPrivacy} />

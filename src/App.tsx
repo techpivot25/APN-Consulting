@@ -4,6 +4,7 @@
  */
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { MotionConfig } from 'motion/react';
 import { onAuthStateChanged, signInWithPopup, signOut, User } from 'firebase/auth';
 import { collection, doc, getDoc, onSnapshot, query, where } from 'firebase/firestore';
 import { AboutServicesMetricsSection } from './components/AboutServicesMetricsSection';
@@ -606,7 +607,8 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-slate-900">
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen flex flex-col bg-white text-slate-900">
       <Navbar
         currentRoute={route}
         isAdmin={isAdmin}
@@ -705,6 +707,7 @@ export default function App() {
         isOpen={privacyOpen}
         onClose={() => setPrivacyOpen(false)}
       />
-    </div>
+      </div>
+    </MotionConfig>
   );
 }
